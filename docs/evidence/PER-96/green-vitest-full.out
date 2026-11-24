@@ -1,0 +1,16 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e1
+
+ ✓ scripts/__tests__/validate-pricing-snapshot.test.ts (6 tests) 16ms
+ ✓ scripts/__tests__/models-dev-mappers.test.ts (15 tests) 22ms
+ ✓ src/lib/__tests__/models.test.ts (4 tests) 15ms
+ ✓ eval/__tests__/e1-acceptance.test.ts (16 tests) 16ms
+ ✓ src/telemetry/__tests__/auth.test.ts (6 tests) 20ms
+ ✓ src/lib/__tests__/pasteUsage.test.ts (17 tests) 50ms
+ ✓ src/telemetry/__tests__/store.test.ts (8 tests) 41ms
+
+ Test Files  7 passed (7)
+      Tests  72 passed (72)
+   Start at  09:10:08
+   Duration  703ms (transform 505ms, setup 0ms, collect 998ms, tests 180ms, environment 2ms, prepare 743ms)
+

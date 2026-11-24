@@ -1,0 +1,7 @@
+683532d56f75982f6fe4c77a7e52e5c7eac0b56ce27d68bfd72feb4b3472cd3d  docs/evidence/PER-96/red-vitest.out
+84a668bd4a93fa2a6177d1ba9e7630b7571e46e22617986024899a34dd35c72e  docs/evidence/PER-96/red-acceptance.out
+3c897db46676dcf4a4fa1bdfeae4dc3b8df1f1c51e5080f46a3b494f63892e81  docs/evidence/PER-96/green-vitest-full.out
+ae6a6aceeb8981cb96f7c4b3bb0e637ade0d57ae14ddd590ebce7b60c29a4782  docs/evidence/PER-96/green-acceptance.out
+aa1dcb72a11423b31280669ec3a62398e3962dad1cfd272c13d3fce5b71df761  docs/evidence/PER-96/text-delivery-sim.out
+523649a6f82cb502da9bb59b0ae34ae522e2e10c9e5c59a23dace5bb919bdd63  docs/evidence/PER-96/offline-guard.out
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/evidence/PER-96/tsc.out

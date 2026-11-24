@@ -1,0 +1,344 @@
+{
+  "F01-ordinary": {
+    "cacheDenominator": 7100,
+    "cacheHitRate": 0.323943661971831,
+    "file": "session-alpha.jsonl",
+    "fixture": "F01-ordinary",
+    "malformedLines": 0,
+    "models": {
+      "claude-sonnet-4-6": {
+        "costUsd": {
+          "cacheRead": 0.00069,
+          "cacheWrite": 0.002625,
+          "input": 0.0123,
+          "output": 0.01485
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 2300,
+          "cacheWrite": 700,
+          "input": 4100,
+          "output": 990
+        },
+        "totalUsd": 0.030465
+      }
+    },
+    "recordCount": 3,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": 0.03,
+    "tokenTotals": {
+      "cacheRead": 2300,
+      "cacheWrite": 700,
+      "input": 4100,
+      "output": 990
+    },
+    "unknownModels": []
+  },
+  "F02-streamed-dedup": {
+    "cacheDenominator": 1900,
+    "cacheHitRate": 0.21052631578947367,
+    "file": "session.jsonl",
+    "fixture": "F02-streamed-dedup",
+    "malformedLines": 0,
+    "models": {
+      "claude-sonnet-4-6": {
+        "costUsd": {
+          "cacheRead": 0.00012,
+          "cacheWrite": 0.0,
+          "input": 0.0045,
+          "output": 0.003
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 400,
+          "cacheWrite": 0,
+          "input": 1500,
+          "output": 200
+        },
+        "totalUsd": 0.00762
+      }
+    },
+    "recordCount": 2,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": 0.01,
+    "tokenTotals": {
+      "cacheRead": 400,
+      "cacheWrite": 0,
+      "input": 1500,
+      "output": 200
+    },
+    "unknownModels": []
+  },
+  "F03-mixed-models": {
+    "cacheDenominator": 4300,
+    "cacheHitRate": 0.3953488372093023,
+    "file": "session.jsonl",
+    "fixture": "F03-mixed-models",
+    "malformedLines": 0,
+    "models": {
+      "claude-haiku-4-5": {
+        "costUsd": {
+          "cacheRead": 0.0,
+          "cacheWrite": 0.00025,
+          "input": 0.0006,
+          "output": 0.0005
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 0,
+          "cacheWrite": 200,
+          "input": 600,
+          "output": 100
+        },
+        "totalUsd": 0.00135
+      },
+      "claude-opus-4-7": {
+        "costUsd": {
+          "cacheRead": 0.00025,
+          "cacheWrite": 0.0,
+          "input": 0.005,
+          "output": 0.0075
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 500,
+          "cacheWrite": 0,
+          "input": 1000,
+          "output": 300
+        },
+        "totalUsd": 0.01275
+      },
+      "claude-sonnet-4-6": {
+        "costUsd": {
+          "cacheRead": 0.00036,
+          "cacheWrite": 0.0,
+          "input": 0.0024,
+          "output": 0.003
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 1200,
+          "cacheWrite": 0,
+          "input": 800,
+          "output": 200
+        },
+        "totalUsd": 0.00576
+      }
+    },
+    "recordCount": 3,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": 0.02,
+    "tokenTotals": {
+      "cacheRead": 1700,
+      "cacheWrite": 200,
+      "input": 2400,
+      "output": 600
+    },
+    "unknownModels": []
+  },
+  "F04-cache-tiers": {
+    "cacheDenominator": 6000,
+    "cacheHitRate": 0.6666666666666666,
+    "file": "session.jsonl",
+    "fixture": "F04-cache-tiers",
+    "malformedLines": 0,
+    "models": {
+      "claude-sonnet-4-6": {
+        "costUsd": {
+          "cacheRead": 0.0012,
+          "cacheWrite": 0.003,
+          "input": 0.0036,
+          "output": 0.0045
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 4000,
+          "cacheWrite": 800,
+          "input": 1200,
+          "output": 300
+        },
+        "totalUsd": 0.0123
+      }
+    },
+    "recordCount": 2,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": 0.01,
+    "tokenTotals": {
+      "cacheRead": 4000,
+      "cacheWrite": 800,
+      "input": 1200,
+      "output": 300
+    },
+    "unknownModels": []
+  },
+  "F05-missing-usage": {
+    "cacheDenominator": 400,
+    "cacheHitRate": 0.0,
+    "file": "session.jsonl",
+    "fixture": "F05-missing-usage",
+    "malformedLines": 0,
+    "models": {
+      "claude-sonnet-4-6": {
+        "costUsd": {
+          "cacheRead": 0.0,
+          "cacheWrite": 0.0,
+          "input": 0.0012,
+          "output": 0.0015
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 400,
+          "output": 100
+        },
+        "totalUsd": 0.0027
+      }
+    },
+    "recordCount": 1,
+    "recordsWithoutUsage": 3,
+    "sessionCostUsd": 0.0,
+    "tokenTotals": {
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "input": 400,
+      "output": 100
+    },
+    "unknownModels": []
+  },
+  "F06-malformed-truncated": {
+    "cacheDenominator": 400,
+    "cacheHitRate": 0.0,
+    "file": "session.jsonl",
+    "fixture": "F06-malformed-truncated",
+    "malformedLines": 2,
+    "models": {
+      "claude-sonnet-4-6": {
+        "costUsd": {
+          "cacheRead": 0.0,
+          "cacheWrite": 0.0,
+          "input": 0.0012,
+          "output": 0.0015
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 400,
+          "output": 100
+        },
+        "totalUsd": 0.0027
+      }
+    },
+    "recordCount": 2,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": 0.0,
+    "tokenTotals": {
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "input": 400,
+      "output": 100
+    },
+    "unknownModels": []
+  },
+  "F07-unknown-model": {
+    "cacheDenominator": 1750,
+    "cacheHitRate": 0.11428571428571428,
+    "file": "session.jsonl",
+    "fixture": "F07-unknown-model",
+    "malformedLines": 0,
+    "models": {
+      "claude-future-9": {
+        "costUsd": null,
+        "supported": false,
+        "tokens": {
+          "cacheRead": 200,
+          "cacheWrite": 50,
+          "input": 500,
+          "output": 100
+        }
+      },
+      "claude-sonnet-4-6": {
+        "costUsd": {
+          "cacheRead": 0.0,
+          "cacheWrite": 0.0,
+          "input": 0.003,
+          "output": 0.003
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 1000,
+          "output": 200
+        },
+        "totalUsd": 0.006
+      }
+    },
+    "recordCount": 2,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": null,
+    "tokenTotals": {
+      "cacheRead": 200,
+      "cacheWrite": 50,
+      "input": 1500,
+      "output": 300
+    },
+    "unknownModels": [
+      "claude-future-9"
+    ]
+  },
+  "F08-explicit-selection": {
+    "cacheDenominator": 3300,
+    "cacheHitRate": 0.30303030303030304,
+    "file": "session-alpha.jsonl",
+    "fixture": "F08-explicit-selection",
+    "malformedLines": 0,
+    "models": {
+      "claude-sonnet-4-6": {
+        "costUsd": {
+          "cacheRead": 0.0003,
+          "cacheWrite": 0.001125,
+          "input": 0.006,
+          "output": 0.006
+        },
+        "supported": true,
+        "tokens": {
+          "cacheRead": 1000,
+          "cacheWrite": 300,
+          "input": 2000,
+          "output": 400
+        },
+        "totalUsd": 0.013425
+      }
+    },
+    "recordCount": 1,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": 0.01,
+    "tokenTotals": {
+      "cacheRead": 1000,
+      "cacheWrite": 300,
+      "input": 2000,
+      "output": 400
+    },
+    "unknownModels": []
+  },
+  "F09-empty-log": {
+    "cacheDenominator": 0,
+    "cacheHitRate": 0.0,
+    "file": "session.jsonl",
+    "fixture": "F09-empty-log",
+    "malformedLines": 0,
+    "models": {},
+    "recordCount": 0,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": 0.0,
+    "tokenTotals": {
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "input": 0,
+      "output": 0
+    },
+    "unknownModels": []
+  }
+}

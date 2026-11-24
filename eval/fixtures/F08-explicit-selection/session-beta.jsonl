@@ -1,0 +1,3 @@
+{"type":"user","message":{"role":"user","content":"synthetic inert prompt filler"},"timestamp":"2026-11-17T10:00:00.000Z"}
+{"type":"assistant","message":{"id":"msg_f08b","role":"assistant","model":"claude-sonnet-4-6","content":[{"type":"text","text":"synthetic inert output filler"}],"stop_reason":"end_turn","usage":{"input_tokens":777777,"output_tokens":666666,"cache_creation_input_tokens":444444,"cache_read_input_tokens":555555}},"requestId":"req_msg_f08b","isSidechain":false,"timestamp":"2026-11-17T10:00:00.000Z","uuid":"uuid-msg_f08b","sessionId":"synthetic-session"}
+{"type":"result","subtype":"success","usage":{"input_tokens":99999,"output_tokens":88888},"timestamp":"2026-11-17T10:00:00.000Z"}
