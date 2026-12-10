@@ -1,0 +1,7 @@
+FAIL (5 assertion failures)
+  - F10-missing-cache-rates: missing cacheRead rate must yield null (UNKNOWN), got 0
+  - F10-missing-cache-rates: model with unknown cache rates must not be marked fully supported
+  - F10-missing-cache-rates: missing cache rates: sessionCostUsd must be null (partial), not a number
+  - F10-missing-cache-rates: limitation must name the affected model: 
+  - F10-missing-cache-rates: limitation must name the missing cache rates: 
+acceptance exit=1

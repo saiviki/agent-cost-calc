@@ -23,6 +23,7 @@
         "totalUsd": 0.030465
       }
     },
+    "modelsMissingCacheRates": [],
     "recordCount": 3,
     "recordsWithoutUsage": 0,
     "sessionCostUsd": 0.03,
@@ -58,6 +59,7 @@
         "totalUsd": 0.00762
       }
     },
+    "modelsMissingCacheRates": [],
     "recordCount": 2,
     "recordsWithoutUsage": 0,
     "sessionCostUsd": 0.01,
@@ -125,6 +127,7 @@
         "totalUsd": 0.00576
       }
     },
+    "modelsMissingCacheRates": [],
     "recordCount": 3,
     "recordsWithoutUsage": 0,
     "sessionCostUsd": 0.02,
@@ -160,6 +163,7 @@
         "totalUsd": 0.0123
       }
     },
+    "modelsMissingCacheRates": [],
     "recordCount": 2,
     "recordsWithoutUsage": 0,
     "sessionCostUsd": 0.01,
@@ -195,6 +199,7 @@
         "totalUsd": 0.0027
       }
     },
+    "modelsMissingCacheRates": [],
     "recordCount": 1,
     "recordsWithoutUsage": 3,
     "sessionCostUsd": 0.0,
@@ -230,6 +235,7 @@
         "totalUsd": 0.0027
       }
     },
+    "modelsMissingCacheRates": [],
     "recordCount": 2,
     "recordsWithoutUsage": 0,
     "sessionCostUsd": 0.0,
@@ -275,6 +281,7 @@
         "totalUsd": 0.006
       }
     },
+    "modelsMissingCacheRates": [],
     "recordCount": 2,
     "recordsWithoutUsage": 0,
     "sessionCostUsd": null,
@@ -312,6 +319,7 @@
         "totalUsd": 0.013425
       }
     },
+    "modelsMissingCacheRates": [],
     "recordCount": 1,
     "recordsWithoutUsage": 0,
     "sessionCostUsd": 0.01,
@@ -330,6 +338,7 @@
     "fixture": "F09-empty-log",
     "malformedLines": 0,
     "models": {},
+    "modelsMissingCacheRates": [],
     "recordCount": 0,
     "recordsWithoutUsage": 0,
     "sessionCostUsd": 0.0,
@@ -338,6 +347,45 @@
       "cacheWrite": 0,
       "input": 0,
       "output": 0
+    },
+    "unknownModels": []
+  },
+  "F10-missing-cache-rates": {
+    "cacheDenominator": 6000,
+    "cacheHitRate": 0.3333333333333333,
+    "file": "session.jsonl",
+    "fixture": "F10-missing-cache-rates",
+    "malformedLines": 0,
+    "models": {
+      "llama-3.3-70b": {
+        "costUsd": {
+          "cacheRead": null,
+          "cacheWrite": null,
+          "input": 0.00071,
+          "output": 7.1e-05
+        },
+        "partial": true,
+        "supported": "partial",
+        "tokens": {
+          "cacheRead": 2000,
+          "cacheWrite": 3000,
+          "input": 1000,
+          "output": 100
+        },
+        "totalUsd": 0.000781
+      }
+    },
+    "modelsMissingCacheRates": [
+      "llama-3.3-70b"
+    ],
+    "recordCount": 1,
+    "recordsWithoutUsage": 0,
+    "sessionCostUsd": null,
+    "tokenTotals": {
+      "cacheRead": 2000,
+      "cacheWrite": 3000,
+      "input": 1000,
+      "output": 100
     },
     "unknownModels": []
   }

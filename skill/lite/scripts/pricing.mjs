@@ -37,19 +37,39 @@ const r6 = (x) => Math.round(x * 1e6) / 1e6;
  * Price one usage totals object for a known model entry.
  * @param {object} modelEntry entry from pricing.generated.json
  * @param {{input:number, output:number, cacheRead:number, cacheWrite:number}} usage
- * @returns {{input:number, output:number, cacheRead:number, cacheWrite:number|null, total:number}}
+ * @returns {{
+ *   input:number, output:number,
+ *   cacheRead:number|null, cacheWrite:number|null,
+ *   total:number, partial:boolean, unknownBuckets:string[]
+ * }}
+ *
+ * A missing snapshot rate NEVER prices to 0. When the model's entry lacks
+ * cacheRead/cacheWrite pricing and the session carries nonzero tokens in that
+ * bucket, the bucket is UNKNOWN (null) and the result is PARTIAL with the
+ * bucket named in unknownBuckets. Only a missing rate x zero tokens prices to
+ * exactly 0 (mathematically exact, no information lost).
  */
 export function priceUsage(modelEntry, usage) {
   const input = r6((usage.input / 1e6) * modelEntry.inputPricePerM);
   const output = r6((usage.output / 1e6) * modelEntry.outputPricePerM);
+  const unknownBuckets = [];
   const cacheRead = modelEntry.cacheReadPricePerM != null
     ? r6((usage.cacheRead / 1e6) * modelEntry.cacheReadPricePerM)
-    : 0;
+    : usage.cacheRead > 0
+      ? null // rate unknown + nonzero tokens: cost UNKNOWN, never 0
+      : 0; // rate unknown + zero tokens: exactly 0, nothing unknown
+  if (cacheRead === null) unknownBuckets.push("cacheRead");
   const cacheWrite = modelEntry.cacheWritePricePerM != null
     ? r6((usage.cacheWrite / 1e6) * modelEntry.cacheWritePricePerM)
-    : null;
-  const total = r6(input + output + cacheRead + (cacheWrite ?? 0));
-  return { input, output, cacheRead, cacheWrite, total };
+    : usage.cacheWrite > 0
+      ? null
+      : 0;
+  if (cacheWrite === null) unknownBuckets.push("cacheWrite");
+  // The total sums the PRICED buckets only; unknown buckets stay out and are
+  // disclosed upstream as a PARTIAL limitation.
+  const total = r6(input + output + (cacheRead ?? 0) + (cacheWrite ?? 0));
+  const partial = unknownBuckets.length > 0;
+  return { input, output, cacheRead, cacheWrite, total, partial, unknownBuckets };
 }
 
 /**

@@ -1,0 +1,2 @@
+PASS: all E1 fixture assertions match the independent oracle
+acceptance exit=0

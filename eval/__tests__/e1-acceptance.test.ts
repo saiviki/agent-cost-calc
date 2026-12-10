@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { parseSession } from "../../skill/lite/scripts/parser.mjs";
 import { priceUsage, cacheHitRate, loadPricing } from "../../skill/lite/scripts/pricing.mjs";
@@ -71,6 +72,12 @@ describe("parseSession", () => {
     expect(rep.unknownModels).toEqual(["claude-future-9"]);
   });
 
+  it("F10 known model with missing cache rates parses one record with nonzero cache tokens", () => {
+    const s = parseSession(read("F10-missing-cache-rates"));
+    expect(s.records).toHaveLength(1);
+    expect(s.totals).toEqual({ input: 1000, output: 100, cacheRead: 2000, cacheWrite: 3000 });
+  });
+
   it("F09 empty log throws a visible no-usage error", () => {
     expect(() => parseSession(read("F09-empty-log"))).toThrow(/no usage records/i);
   });
@@ -108,6 +115,31 @@ describe("pricing", () => {
   it("unknown model resolves to nothing — unsupported stays UNKNOWN, never 0", () => {
     const p = loadPricing();
     expect(p.byId("claude-future-9")).toBeUndefined();
+  });
+
+  it("F10 llama-3.3-70b is bundled but carries NO cache rates — cache buckets must be null (UNKNOWN), never 0", () => {
+    const p = loadPricing();
+    const m = p.byId("llama-3.3-70b");
+    expect(m).toBeDefined();
+    expect(m.cacheReadPricePerM).toBeUndefined();
+    expect(m.cacheWritePricePerM).toBeUndefined();
+    const c = priceUsage(m, { input: 1000, output: 100, cacheRead: 2000, cacheWrite: 3000 });
+    expect(c.cacheRead).toBeNull();
+    expect(c.cacheWrite).toBeNull();
+    expect(c.partial).toBe(true);
+    expect(c.input).toBeCloseTo(0.00071, 9);
+    expect(c.output).toBeCloseTo(0.000071, 9);
+    expect(c.total).toBeCloseTo(0.000781, 9);
+    expect(c.unknownBuckets).toEqual(["cacheRead", "cacheWrite"]);
+  });
+
+  it("missing rate x zero tokens prices to exact 0 without marking the model partial", () => {
+    const p = loadPricing();
+    const c = priceUsage(p.byId("llama-3.3-70b"), { input: 1000, output: 100, cacheRead: 0, cacheWrite: 0 });
+    expect(c.cacheRead).toBe(0);
+    expect(c.cacheWrite).toBe(0);
+    expect(c.partial).toBe(false);
+    expect(c.total).toBeCloseTo(0.000781, 9);
   });
 });
 
@@ -149,5 +181,47 @@ describe("buildReport", () => {
     const rep = buildReport(s, loadPricing());
     expect(rep.totals.input).toBe(2000);
     expect(rep.sessionCostUsd).toBe(0.01);
+  });
+
+  it("F10 partial: missing cache rates leave session cost null with a naming limitation", () => {
+    const s = parseSession(read("F10-missing-cache-rates"));
+    const rep = buildReport(s, loadPricing()) as unknown as {
+      sessionCostUsd: number | null;
+      models: Record<string, {
+        totalUsd?: number;
+        supported: boolean | string;
+        costUsd: { input: number; output: number; cacheRead: number | null; cacheWrite: number | null };
+      }>;
+      modelsMissingCacheRates: string[];
+      limitations: string[];
+    };
+    expect(rep.sessionCostUsd).toBeNull();
+    const m = rep.models["llama-3.3-70b"];
+    expect(m).toBeDefined();
+    expect(m.costUsd.cacheRead).toBeNull();
+    expect(m.costUsd.cacheWrite).toBeNull();
+    expect(m.costUsd.input).toBeCloseTo(0.00071, 9);
+    expect(m.costUsd.output).toBeCloseTo(0.000071, 9);
+    expect(m.totalUsd).toBeCloseTo(0.000781, 9);
+    expect(m.supported).toBe("partial");
+    expect(rep.modelsMissingCacheRates).toEqual(["llama-3.3-70b"]);
+    const lims = rep.limitations.join(" ").toLowerCase();
+    expect(lims).toContain("llama-3.3-70b");
+    expect(lims).toContain("cache");
+  });
+
+  it("F10 text renderer surfaces the UNKNOWN cache pricing (no silent zero)", () => {
+    const cli = join(__dirname, "..", "..", "skill", "lite", "scripts", "price_session.mjs");
+    const out = execFileSync("node", [cli, "--file", join(FIXTURES, "F10-missing-cache-rates", "session.jsonl")], {
+      encoding: "utf-8",
+    });
+    expect(out).toContain("llama-3.3-70b");
+    expect(out).toContain("UNKNOWN");
+    expect(out).toContain("cache");
+    expect(out).toContain("PARTIAL");
+    // The failure mode under review printed `$0.00` for the model line and a
+    // bare numeric session cost; neither may appear for a missing-rate model.
+    expect(out).not.toMatch(/llama-3\.3-70b: \$0\.00(?!\d)/);
+    expect(out).not.toMatch(/Session cost: \$[\d.]/);
   });
 });

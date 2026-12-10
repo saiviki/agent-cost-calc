@@ -17,6 +17,9 @@ MODEL_SONNET = "claude-sonnet-4-6"
 MODEL_HAIKU = "claude-haiku-4-5"
 MODEL_OPUS = "claude-opus-4-7"
 MODEL_UNKNOWN = "claude-future-9"
+# Known model whose snapshot entry carries NO cache rates at all
+# (llama-3.3-70b: input/output priced, cacheRead/cacheWrite absent).
+MODEL_NO_CACHE_RATES = "llama-3.3-70b"
 
 
 def user_line(ts):
@@ -162,6 +165,16 @@ with open(os.path.join(d, "session-beta.jsonl"), "w", encoding="utf-8") as f:
     f.write(json.dumps(user_line(T0), separators=(",", ":")) + "\n")
     f.write(json.dumps(assistant("msg_f08b", MODEL_SONNET, usage(777777, 666666, 555555, 444444), T0), separators=(",", ":")) + "\n")
     f.write(json.dumps(result_line(T0), separators=(",", ":")) + "\n")
+
+# F10 — known model with missing cache rates: the snapshot entry for
+# llama-3.3-70b has NO cacheRead/cacheWrite price fields while the session
+# carries nonzero cache tokens. Cost must stay UNKNOWN/partial with a visible
+# limitation — never zero, never a silent omission.
+write_fixture("F10-missing-cache-rates", [
+    user_line(T0),
+    assistant("msg_f10a", MODEL_NO_CACHE_RATES, usage(1000, 100, 2000, 3000), T0),
+    result_line(T0),
+])
 
 # F09 — empty log: only user/result lines and a blank line.
 d = os.path.join(ROOT, "F09-empty-log")

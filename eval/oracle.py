@@ -25,10 +25,13 @@ import os
 
 SNAPSHOT_DATE = "2026-08-16T14:38:35.901Z"
 # Pinned prices from src/lib/pricing.generated.json (per million tokens).
+# None in a rate field means the snapshot entry does not carry that rate —
+# the cost of those tokens is UNKNOWN, not zero.
 PRICES = {
     "claude-sonnet-4-6": {"input": 3, "output": 15, "cacheRead": 0.3, "cacheWrite": 3.75},
     "claude-haiku-4-5": {"input": 1, "output": 5, "cacheRead": 0.1, "cacheWrite": 1.25},
     "claude-opus-4-7": {"input": 5, "output": 25, "cacheRead": 0.5, "cacheWrite": 6.25},
+    "llama-3.3-70b": {"input": 0.71, "output": 0.71, "cacheRead": None, "cacheWrite": None},
 }
 
 # Hand-declared usage per assistant record: (input, output, cacheRead, cacheWrite)
@@ -85,6 +88,13 @@ DECLARED = {
             ("msg_f08a", "claude-sonnet-4-6", (2000, 400, 1000, 300)),
         ]
     },
+    "F10-missing-cache-rates": {
+        "session.jsonl": [
+            # llama-3.3-70b is bundled but has NO cacheRead/cacheWrite rates;
+            # session carries nonzero cache tokens -> both buckets UNKNOWN.
+            ("msg_f10a", "llama-3.3-70b", (1000, 100, 2000, 3000)),
+        ]
+    },
     "F09-empty-log": {"session.jsonl": []},
 }
 
@@ -92,6 +102,9 @@ DECLARED = {
 MALFORMED_LINES = {"F06-malformed-truncated": 2}  # 1 parse failure + 1 truncated
 RECORDS_WITHOUT_USAGE = {"F05-missing-usage": 3}
 UNKNOWN_MODELS = {"F07-unknown-model": ["claude-future-9"]}
+# Known models whose bundled entry lacks these rates while the fixture carries
+# nonzero tokens in those buckets (rates unknown -> those buckets UNKNOWN).
+MISSING_CACHE_RATES = {"F10-missing-cache-rates": ["llama-3.3-70b"]}
 
 
 def r6(x):
@@ -117,6 +130,7 @@ def compute(fixture, fname):
 
     total_cost = 0.0
     models_out = {}
+    partial_models = []
     for model, m in per_model.items():
         p = PRICES.get(model)
         if p is None:
@@ -129,12 +143,31 @@ def compute(fixture, fname):
         c = {
             "input": r6(m["input"] / 1e6 * p["input"]),
             "output": r6(m["output"] / 1e6 * p["output"]),
-            "cacheRead": r6(m["cacheRead"] / 1e6 * p["cacheRead"]),
+            # Missing rate x nonzero tokens -> UNKNOWN (None), never 0.
+            "cacheRead": r6(m["cacheRead"] / 1e6 * p["cacheRead"]) if p["cacheRead"] is not None else None,
             "cacheWrite": r6(m["cacheWrite"] / 1e6 * p["cacheWrite"]) if p.get("cacheWrite") is not None else None,
         }
         parts = [c[k] for k in ("input", "output", "cacheRead") if c[k] is not None]
         if c["cacheWrite"] is not None:
             parts.append(c["cacheWrite"])
+        # A model is only fully supported when every bucket with nonzero
+        # tokens was priced; otherwise it is PARTIAL (unknown components).
+        model_partial = (
+            (p["cacheRead"] is None and m["cacheRead"] > 0)
+            or (p.get("cacheWrite") is None and m["cacheWrite"] > 0)
+        )
+        if model_partial:
+            partial_models.append(model)
+            models_out[model] = {
+                "tokens": m,
+                "costUsd": c,
+                "supported": "partial",
+                "totalUsd": round(sum(parts), 6),
+                "partial": True,
+            }
+            # Its priced buckets still count toward the session's priced total.
+            total_cost += sum(parts)
+            continue
         models_out[model] = {"tokens": m, "costUsd": c, "supported": True,
                              "totalUsd": round(sum(parts), 6)}
         total_cost += sum(parts)
@@ -147,10 +180,17 @@ def compute(fixture, fname):
         "cacheHitRate": cache_hit,
         "cacheDenominator": denom,
         "models": models_out,
-        "sessionCostUsd": round(total_cost, 2) if UNKNOWN_MODELS.get(fixture) is None else None,
+        # Session cost is a number only when every model was fully priced:
+        # unknown models OR partial (missing-rate) components make it PARTIAL.
+        "sessionCostUsd": (
+            round(total_cost, 2)
+            if not UNKNOWN_MODELS.get(fixture) and not MISSING_CACHE_RATES.get(fixture)
+            else None
+        ),
         "malformedLines": MALFORMED_LINES.get(fixture, 0),
         "recordsWithoutUsage": RECORDS_WITHOUT_USAGE.get(fixture, 0),
         "unknownModels": UNKNOWN_MODELS.get(fixture, []),
+        "modelsMissingCacheRates": MISSING_CACHE_RATES.get(fixture, []),
     }
 
 

@@ -26,6 +26,7 @@ function groupByModel(records) {
 export function buildReport(session, pricing) {
   const limitations = [...session.limitations];
   const unknownModels = new Set();
+  const missingRateModels = new Set();
   const modelsOut = {};
   let pricedTotal = 0;
   let hasUnknown = false;
@@ -51,6 +52,26 @@ export function buildReport(session, pricing) {
     }
     const cost = priceUsage(entry, usage);
     pricedTotal += cost.total;
+    if (cost.partial) {
+      // Known model, but the bundled snapshot lacks a rate for a bucket that
+      // carries tokens: those buckets stay UNKNOWN (null), never 0.
+      hasUnknown = true;
+      missingRateModels.add(model);
+      modelsOut[model] = {
+        tokens: usage,
+        costUsd: {
+          input: cost.input,
+          output: cost.output,
+          cacheRead: cost.cacheRead,
+          cacheWrite: cost.cacheWrite,
+        },
+        totalUsd: cost.total,
+        supported: "partial",
+        partial: true,
+        unknownBuckets: cost.unknownBuckets,
+      };
+      continue;
+    }
     modelsOut[model] = {
       tokens: usage,
       costUsd: {
@@ -64,10 +85,22 @@ export function buildReport(session, pricing) {
     };
   }
 
-  if (hasUnknown) {
+  if (unknownModels.size > 0) {
     limitations.push(
       "session cost is PARTIAL: token totals include model(s) missing from the bundled " +
         "snapshot; their cost is UNKNOWN, not zero",
+    );
+  }
+  for (const model of [...missingRateModels].sort()) {
+    const buckets = modelsOut[model].unknownBuckets;
+    const bucketText = buckets.includes("cacheRead") && buckets.includes("cacheWrite")
+      ? "cache-read/cache-write"
+      : buckets[0] === "cacheRead"
+        ? "cache-read"
+        : "cache-write";
+    limitations.push(
+      `session cost is PARTIAL: the bundled snapshot has no ${bucketText} rate for ${model}; ` +
+        `that component is UNKNOWN, not zero (${buckets.join(", ")} tokens kept in totals)`,
     );
   }
 
@@ -86,6 +119,7 @@ export function buildReport(session, pricing) {
       : null,
     models: modelsOut,
     unknownModels: [...unknownModels].sort(),
+    modelsMissingCacheRates: [...missingRateModels].sort(),
     sessionCostUsd: hasUnknown ? null : r6(pricedTotal) != null ? Math.round(pricedTotal * 100) / 100 : null,
     limitations,
     pricingSnapshot: pricing.snapshot,

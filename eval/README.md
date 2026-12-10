@@ -91,6 +91,19 @@ Cache hit rate = cacheRead / (uncachedInput + cacheRead + cacheWrite).
 - No assistant usage records. CLI exits non-zero with a visible
   "no usage records" error; never a $0 invoice.
 
+### F10-missing-cache-rates (known model, missing cache rates — never zero)
+
+- `llama-3.3-70b` IS in the bundled snapshot but its entry has NO
+  cache-read/cache-write rate. The session carries nonzero cache tokens
+  (2000 read / 3000 write), so both cache buckets are UNKNOWN, never 0.
+- Totals: input 1000; output 100; cacheRead 2000; cacheWrite 3000.
+- Cache: 2000/6000=0.333333.
+- Priced buckets: input 1000e-6*0.71=0.00071; output 100e-6*0.71=0.000071.
+  Priced-portion total 0.000781. Cache components UNKNOWN → the model is
+  PARTIAL, session cost is null with a visible limitation naming the model
+  and the missing rates. A missing rate over zero tokens would price to an
+  exact 0 with no PARTIAL flag (nothing unknown about 0 x unknown).
+
 ## Oracle
 
 `oracle.py` recomputes every number above from the hand-declared table inside

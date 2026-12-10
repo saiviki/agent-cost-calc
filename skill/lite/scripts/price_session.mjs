@@ -48,9 +48,21 @@ function renderText(rep) {
   }
   lines.push("");
   for (const [model, m] of Object.entries(rep.models)) {
-    if (m.supported) {
+    if (m.supported === true) {
       lines.push(
         `${model}: $${m.totalUsd.toFixed(6)} (in ${m.costUsd.input} / out ${m.costUsd.output} / cache-read ${m.costUsd.cacheRead} / cache-write ${m.costUsd.cacheWrite})`,
+      );
+    } else if (m.supported === "partial") {
+      const bucketText = m.unknownBuckets.includes("cacheRead") && m.unknownBuckets.includes("cacheWrite")
+        ? "cache-read + cache-write"
+        : m.unknownBuckets[0] === "cacheRead"
+          ? "cache-read"
+          : "cache-write";
+      lines.push(
+        `${model}: $${m.totalUsd.toFixed(6)} priced so far (in ${m.costUsd.input} / out ${m.costUsd.output} / cache-read ${m.costUsd.cacheRead ?? "UNKNOWN"} / cache-write ${m.costUsd.cacheWrite ?? "UNKNOWN"})`,
+      );
+      lines.push(
+        `${model}: cost PARTIAL — the bundled snapshot has no ${bucketText} rate; that component is UNKNOWN, not zero`,
       );
     } else {
       lines.push(`${model}: cost UNKNOWN (not in the bundled snapshot)`);
@@ -59,7 +71,7 @@ function renderText(rep) {
   lines.push("");
   lines.push(
     rep.sessionCostUsd == null
-      ? "Session cost: PARTIAL (UNKNOWN components above)"
+      ? "Session cost: PARTIAL (UNKNOWN components above — see limitations)"
       : `Session cost: ${fmtUsd(rep.sessionCostUsd)}`,
   );
   const snap = rep.pricingSnapshot;

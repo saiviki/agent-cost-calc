@@ -52,6 +52,10 @@ forward-looking estimates without logs ("how much will a month of usage cost")
    - empty log or no usage records → the session carries no usage; do not
      invent a $0 bill.
    - unknown model id → its cost is UNKNOWN; never treat it as zero.
+   - "cost PARTIAL" for a known model → the bundled snapshot has no
+     cache-read/cache-write rate for that model. Its cache token cost is
+     UNKNOWN, not zero; keep the token totals and repeat the limitation
+     verbatim. Never round a PARTIAL session cost into a final number.
 
 ## Hard rules
 

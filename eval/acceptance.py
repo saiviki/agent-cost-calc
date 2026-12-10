@@ -30,6 +30,7 @@ FIXTURE_FILES = {
     "F06-malformed-truncated": "session.jsonl",
     "F07-unknown-model": "session.jsonl",
     "F08-explicit-selection": "session-alpha.jsonl",
+    "F10-missing-cache-rates": "session.jsonl",
     "F09-empty-log": "session.jsonl",
 }
 
@@ -97,6 +98,35 @@ def main():
             m = got["models"].get("claude-sonnet-4-6")
             if not m or not close(m["totalUsd"], 0.006, 1e-9):
                 fail(fixture, f"sonnet priced portion: got {m}")
+        elif fixture == "F10-missing-cache-rates":
+            # Known model, missing cache rates, nonzero cache tokens:
+            # cache buckets must be UNKNOWN (null), never 0; session cost
+            # must be PARTIAL (null) with a visible limitation naming the
+            # model and the missing rates.
+            m = got["models"].get("llama-3.3-70b")
+            if not m:
+                fail(fixture, "llama-3.3-70b missing from models output")
+            else:
+                cu = m.get("costUsd") or {}
+                if cu.get("cacheRead") is not None:
+                    fail(fixture, f"missing cacheRead rate must yield null (UNKNOWN), got {cu.get('cacheRead')}")
+                if cu.get("cacheWrite") is not None:
+                    fail(fixture, f"missing cacheWrite rate must yield null (UNKNOWN), got {cu.get('cacheWrite')}")
+                if not close(cu.get("input"), 0.00071, 1e-9):
+                    fail(fixture, f"priced input bucket wrong: {cu.get('input')}")
+                if not close(cu.get("output"), 0.000071, 1e-9):
+                    fail(fixture, f"priced output bucket wrong: {cu.get('output')}")
+                if m.get("supported") == True:
+                    fail(fixture, "model with unknown cache rates must not be marked fully supported")
+                if not close(m.get("totalUsd"), 0.000781, 1e-9):
+                    fail(fixture, f"priced-portion totalUsd wrong: {m.get('totalUsd')}")
+            if got["sessionCostUsd"] is not None:
+                fail(fixture, "missing cache rates: sessionCostUsd must be null (partial), not a number")
+            lims = " ".join(got.get("limitations", [])).lower()
+            if "llama-3.3-70b" not in lims:
+                fail(fixture, f"limitation must name the affected model: {lims}")
+            if "cache" not in lims:
+                fail(fixture, f"limitation must name the missing cache rates: {lims}")
         elif fixture == "F05-missing-usage":
             lims = " ".join(got.get("limitations", [])).lower()
             if "without usage" not in lims:
