@@ -1,0 +1,3 @@
+{"type":"user","message":{"role":"user","content":"synthetic inert prompt filler"},"timestamp":"2026-11-17T10:00:00.000Z"}
+{"type":"assistant","message":{"id":"msg_f10a","role":"assistant","model":"llama-3.3-70b","content":[{"type":"text","text":"synthetic inert output filler"}],"stop_reason":"end_turn","usage":{"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":3000,"cache_read_input_tokens":2000}},"requestId":"req_msg_f10a","isSidechain":false,"timestamp":"2026-11-17T10:00:00.000Z","uuid":"uuid-msg_f10a","sessionId":"synthetic-session"}
+{"type":"result","subtype":"success","usage":{"input_tokens":99999,"output_tokens":88888},"timestamp":"2026-11-17T10:00:00.000Z"}

@@ -1,0 +1,10 @@
+{
+  "guardAdmitted": true,
+  "guard": "bwrap --unshare-net (network namespace without interfaces; connects fail visibly with ENETUNREACH), unshare -n fallback",
+  "runnerUser": "trustybuddy",
+  "positiveExit": 0,
+  "negativeControlExit": 3,
+  "pass": true
+}
+PASS: offline positive run clean inside the guard; negative control's connection attempt was blocked and observed
+guard exit=0

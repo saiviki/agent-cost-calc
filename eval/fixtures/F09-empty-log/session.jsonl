@@ -1,0 +1,3 @@
+{"type":"user","message":{"role":"user","content":"synthetic inert prompt filler"},"timestamp":"2026-11-17T10:00:00.000Z"}
+
+{"type":"result","subtype":"success","usage":{"input_tokens":99999,"output_tokens":88888},"timestamp":"2026-11-17T10:00:00.000Z"}

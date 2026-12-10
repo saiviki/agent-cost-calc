@@ -1,0 +1,131 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e1
+
+ ✓ scripts/__tests__/validate-pricing-snapshot.test.ts (6 tests) 8ms
+ ✓ scripts/__tests__/models-dev-mappers.test.ts (15 tests) 17ms
+ ✓ src/lib/__tests__/models.test.ts (4 tests) 17ms
+ ✓ src/telemetry/__tests__/auth.test.ts (6 tests) 22ms
+ ✓ src/lib/__tests__/pasteUsage.test.ts (17 tests) 50ms
+ ❯ eval/__tests__/e1-acceptance.test.ts (21 tests | 4 failed) 94ms
+   ✓ parseSession > F01 ordinary: sums the 3 assistant records, skips result/user lines 5ms
+   ✓ parseSession > F02 streamed records counted once (final record per message id) 1ms
+   ✓ parseSession > F03 mixed models: per-model totals and observed models recorded 1ms
+   ✓ parseSession > F04 preserves cache-write duration tiers 1ms
+   ✓ parseSession > F05 missing usage: records without usage excluded and disclosed 1ms
+   ✓ parseSession > F06 malformed + truncated lines skipped and disclosed 1ms
+   ✓ parseSession > F07 unknown model recorded, tokens kept 2ms
+   ✓ parseSession > F10 known model with missing cache rates parses one record with nonzero cache tokens 1ms
+   ✓ parseSession > F09 empty log throws a visible no-usage error 1ms
+   ✓ pricing > exposes the dated models.dev snapshot with provenance 0ms
+   ✓ pricing > F01 sonnet hand-calculated buckets (6 dp) 1ms
+   ✓ pricing > F03 per-model hand-calculated costs 0ms
+   ✓ pricing > unknown model resolves to nothing — unsupported stays UNKNOWN, never 0 0ms
+   × pricing > F10 llama-3.3-70b is bundled but carries NO cache rates — cache buckets must be null (UNKNOWN), never 0 8ms
+     → expected +0 to be null
+   × pricing > missing rate x zero tokens prices to exact 0 without marking the model partial 2ms
+     → expected null to be +0 // Object.is equality
+   ✓ cacheHitRate > measured denominator: cacheRead / (input + cacheRead + cacheWrite) 0ms
+   ✓ buildReport > F01 report matches oracle totals, cache hit and session cost 1ms
+   ✓ buildReport > F07 partial: unknown model leaves session cost null with limitation 1ms
+   ✓ buildReport > F08 explicit selection: only the selected file's records 1ms
+   × buildReport > F10 partial: missing cache rates leave session cost null with a naming limitation 1ms
+     → expected +0 to be null
+   × buildReport > F10 text renderer surfaces the UNKNOWN cache pricing (no silent zero) 64ms
+     → expected 'Real Agent Cost Lite — one session, o…' to contain 'UNKNOWN'
+ ✓ src/telemetry/__tests__/store.test.ts (8 tests) 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  eval/__tests__/e1-acceptance.test.ts > pricing > F10 llama-3.3-70b is bundled but carries NO cache rates — cache buckets must be null (UNKNOWN), never 0
+AssertionError: expected +0 to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+0
+
+ ❯ eval/__tests__/e1-acceptance.test.ts:127:25
+    125|     expect(m.cacheWritePricePerM).toBeUndefined();
+    126|     const c = priceUsage(m, { input: 1000, output: 100, cacheRead: 200…
+    127|     expect(c.cacheRead).toBeNull();
+       |                         ^
+    128|     expect(c.cacheWrite).toBeNull();
+    129|     expect(c.partial).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  eval/__tests__/e1-acceptance.test.ts > pricing > missing rate x zero tokens prices to exact 0 without marking the model partial
+AssertionError: expected null to be +0 // Object.is equality
+
+[32m- Expected:[39m 
+0
+
+[31m+ Received:[39m 
+null
+
+ ❯ eval/__tests__/e1-acceptance.test.ts:140:26
+    138|     const c = priceUsage(p.byId("llama-3.3-70b"), { input: 1000, outpu…
+    139|     expect(c.cacheRead).toBe(0);
+    140|     expect(c.cacheWrite).toBe(0);
+       |                          ^
+    141|     expect(c.partial).toBe(false);
+    142|     expect(c.total).toBeCloseTo(0.000781, 9);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  eval/__tests__/e1-acceptance.test.ts > buildReport > F10 partial: missing cache rates leave session cost null with a naming limitation
+AssertionError: expected +0 to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+0
+
+ ❯ eval/__tests__/e1-acceptance.test.ts:198:32
+    196|       limitations: string[];
+    197|     };
+    198|     expect(rep.sessionCostUsd).toBeNull();
+       |                                ^
+    199|     const m = rep.models["llama-3.3-70b"];
+    200|     expect(m).toBeDefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  eval/__tests__/e1-acceptance.test.ts > buildReport > F10 text renderer surfaces the UNKNOWN cache pricing (no silent zero)
+AssertionError: expected 'Real Agent Cost Lite — one session, o…' to contain 'UNKNOWN'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- UNKNOWN[39m
+[31m+ Real Agent Cost Lite — one session, offline[39m
+[31m+ Records counted: 1[39m
+[31m+ Tokens — input 1000 | output 100 | cache-read 2000 | cache-write 3000[39m
+[31m+ Cache hit: 33.3% (cache-read / (1000 uncached + 2000 read + 3000 write))[39m
+[31m+[39m
+[31m+ llama-3.3-70b: $0.000781 (in 0.00071 / out 0.000071 / cache-read 0 / cache-write null)[39m
+[31m+[39m
+[31m+ Session cost: $0.00[39m
+[31m+ Prices: models.dev /catalog.json, snapshot 2026-08-16T14:38:35.901Z (offline — may be stale)[39m
+[31m+ Calculator: https://agent-cost-calc-saiviki.vercel.app (static link — the skill never opens or fetches it)[39m
+[31m+[39m
+
+ ❯ eval/__tests__/e1-acceptance.test.ts:219:17
+    217|     });
+    218|     expect(out).toContain("llama-3.3-70b");
+    219|     expect(out).toContain("UNKNOWN");
+       |                 ^
+    220|     expect(out).toContain("cache");
+    221|     expect(out).toContain("PARTIAL");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  4 failed | 73 passed (77)
+   Start at  09:09:32
+   Duration  709ms (transform 500ms, setup 0ms, collect 980ms, tests 247ms, environment 2ms, prepare 756ms)
+
+vitest exit=1

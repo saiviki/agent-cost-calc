@@ -1,0 +1,10 @@
+{
+  "filesServed": 6,
+  "totalChars": 27493,
+  "skillMdBytes": 3141,
+  "roundTripByteIdentical": true,
+  "deliveredRunOutsideCheckout": true,
+  "skMdReferencesResolve": true
+}
+PASS: text-only delivery simulation — script text reaches the agent, is written unchanged to a temp file, and runs offline outside the checkout
+sim exit=0

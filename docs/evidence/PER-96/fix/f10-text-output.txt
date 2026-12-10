@@ -1,0 +1,13 @@
+Real Agent Cost Lite — one session, offline
+Records counted: 1
+Tokens — input 1000 | output 100 | cache-read 2000 | cache-write 3000
+Cache hit: 33.3% (cache-read / (1000 uncached + 2000 read + 3000 write))
+
+llama-3.3-70b: $0.000781 priced so far (in 0.00071 / out 0.000071 / cache-read UNKNOWN / cache-write UNKNOWN)
+llama-3.3-70b: cost PARTIAL — the bundled snapshot has no cache-read + cache-write rate; that component is UNKNOWN, not zero
+
+Session cost: PARTIAL (UNKNOWN components above — see limitations)
+Prices: models.dev /catalog.json, snapshot 2026-08-16T14:38:35.901Z (offline — may be stale)
+Limitations:
+  - session cost is PARTIAL: the bundled snapshot has no cache-read/cache-write rate for llama-3.3-70b; that component is UNKNOWN, not zero (cacheRead, cacheWrite tokens kept in totals)
+Calculator: https://agent-cost-calc-saiviki.vercel.app (static link — the skill never opens or fetches it)
