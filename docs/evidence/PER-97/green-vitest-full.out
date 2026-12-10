@@ -1,0 +1,19 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e2
+
+ ✓ scripts/__tests__/models-dev-mappers.test.ts (15 tests) 16ms
+ ✓ src/lib/__tests__/models.test.ts (4 tests) 16ms
+ ✓ src/telemetry/__tests__/auth.test.ts (6 tests) 22ms
+ ✓ src/lib/__tests__/pasteUsage.test.ts (17 tests) 53ms
+ ✓ eval/__tests__/e1-acceptance.test.ts (21 tests) 82ms
+ ✓ src/telemetry/__tests__/store.test.ts (8 tests) 40ms
+ ✓ scripts/__tests__/validate-pricing-snapshot.test.ts (6 tests) 5ms
+unknown option --dir: pass explicit --file <session.jsonl> flags (directory scanning is not supported)
+usage: node cost_range.mjs --file <session.jsonl> [--file more.jsonl] [--from YYYY-MM-DD --to YYYY-MM-DD] [--timezone UTC] [--csv] [--json] [--counterfactual <model>]
+ ✓ eval/__tests__/e2-acceptance.test.ts (16 tests) 424ms
+
+ Test Files  8 passed (8)
+      Tests  93 passed (93)
+   Start at  11:03:19
+   Duration  1.04s (transform 479ms, setup 0ms, collect 1.13s, tests 657ms, environment 2ms, prepare 1.37s)
+

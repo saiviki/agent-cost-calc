@@ -1,0 +1,4 @@
+{"type":"assistant","timestamp":"2026-12-01T10:15:00.000Z","message":{"id":"msg_f11a","model":"claude-sonnet-4-6","usage":{"input_tokens":1000,"output_tokens":100,"cache_read_input_tokens":500,"cache_creation_input_tokens":0}}}
+{"type":"assistant","timestamp":"2026-12-01T10:16:00.000Z","message":{"id":"msg_f11b","model":"claude-sonnet-4-6","usage":{"input_tokens":500,"output_tokens":50,"cache_read_input_tokens":0,"cache_creation_input_tokens":200}}}
+{"type":"assistant","timestamp":"2026-12-01T10:17:00.000Z","message":{"id":"msg_f11c","model":"claude-haiku-4-5","usage":{"input_tokens":400,"output_tokens":200,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}}
+{"type":"result","subtype":"success","total_cost_usd":0.42,"usage":{"input_tokens":99999,"output_tokens":88888,"cache_read_input_tokens":77777,"cache_creation_input_tokens":66666}}

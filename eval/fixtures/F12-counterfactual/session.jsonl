@@ -1,0 +1,2 @@
+{"type":"assistant","timestamp":"2026-12-02T09:00:00.000Z","message":{"id":"msg_f12s","model":"claude-sonnet-4-6","usage":{"input_tokens":2000,"output_tokens":400,"cache_read_input_tokens":1000,"cache_creation_input_tokens":300}}}
+{"type":"assistant","timestamp":"2026-12-02T09:01:00.000Z","message":{"id":"msg_f12h","model":"claude-haiku-4-5","usage":{"input_tokens":300,"output_tokens":150,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}}

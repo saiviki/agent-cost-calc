@@ -1,0 +1,218 @@
+{
+  "fixtureSha256": {
+    "fixtures/F11-date-range/README.md": "7b80bca7899ce6556ff4af791a29fef3473cc5528c1e33372f698e4fd0b5f0bb",
+    "fixtures/F11-date-range/s1.jsonl": "9761634123fa25cc5220a65319dab6e68540faaa033bcba2134ffaed39684547",
+    "fixtures/F11-date-range/s2.jsonl": "c4a291afaad5da4e3b2579c4c74e5eb63dfe175c22122c38e17324c6636c5821",
+    "fixtures/F11-date-range/s3.jsonl": "2d40786aff91b0822634a1af035dde72267c9511e47e860f42c5b01a1dee0c83",
+    "fixtures/F12-counterfactual/README.md": "d1acbab4b90403adbfeb3ca7b9900deb19f69b09bcc9bd25d332c0899689dd8a",
+    "fixtures/F12-counterfactual/session.jsonl": "f44f36d2ad8f1174ba01e9c6040ac1c1303c78ddf500ce1726ae7d684a0660a5",
+    "fixtures/F13-csv-safety/README.md": "93780ea4e08a3898040ca4ad0e1ca702b7e0c15f0cc6f7ea62fc8753eae6ac05",
+    "fixtures/F13-csv-safety/session.jsonl": "fb02667b24ddabc05e538481e4e8cad96f23f85e812686228fd97f300ed5a6a8",
+    "fixtures/F14-empty-range/README.md": "965eba53221a9887bf21fccd3fb97f9f9dfb0454145082cae89f95ca3dd59fd2",
+    "fixtures/F14-empty-range/session.jsonl": "a16a1f22684ed2af97b8faeb7d6439b6bf8dfd51c46b1b0363354c2e6262863c"
+  },
+  "oracle": "e2",
+  "results": {
+    "F11-date-range": {
+      "allSessionsCostUsd": 0.02,
+      "sessions": {
+        "s1.jsonl": {
+          "models": {
+            "claude-haiku-4-5": {
+              "costUsd": {
+                "cacheRead": 0.0,
+                "cacheWrite": 0.0,
+                "input": 0.0004,
+                "output": 0.001
+              },
+              "totalUsd": 0.0014,
+              "usage": [
+                400,
+                200,
+                0,
+                0
+              ]
+            },
+            "claude-sonnet-4-6": {
+              "costUsd": {
+                "cacheRead": 0.00015,
+                "cacheWrite": 0.00075,
+                "input": 0.0045,
+                "output": 0.00225
+              },
+              "totalUsd": 0.00765,
+              "usage": [
+                1500,
+                150,
+                500,
+                200
+              ]
+            }
+          },
+          "sessionCostUsd": 0.01,
+          "utcDay": "2026-12-01"
+        },
+        "s2.jsonl": {
+          "models": {
+            "claude-sonnet-4-6": {
+              "costUsd": {
+                "cacheRead": 9e-05,
+                "cacheWrite": 0.000375,
+                "input": 0.0033,
+                "output": 0.0021
+              },
+              "totalUsd": 0.005865,
+              "usage": [
+                1100,
+                140,
+                300,
+                100
+              ]
+            }
+          },
+          "sessionCostUsd": 0.01,
+          "utcDay": "2026-12-01"
+        },
+        "s3.jsonl": {
+          "models": {
+            "claude-haiku-4-5": {
+              "costUsd": {
+                "cacheRead": 0.0,
+                "cacheWrite": 0.0,
+                "input": 0.00015,
+                "output": 0.000125
+              },
+              "totalUsd": 0.000275,
+              "usage": [
+                150,
+                25,
+                0,
+                0
+              ]
+            }
+          },
+          "sessionCostUsd": 0.0,
+          "utcDay": "2026-12-02"
+        }
+      },
+      "timezoneNote": "s3 is 2026-12-03 in UTC+05:30 but must stay under the UTC 2026-12-02 day key regardless of --timezone",
+      "utcDayKeys": {
+        "s1.jsonl": "2026-12-01",
+        "s2.jsonl": "2026-12-01",
+        "s3.jsonl": "2026-12-02"
+      },
+      "window3SessionsTotals": {
+        "cacheRead": 800,
+        "cacheWrite": 300,
+        "input": 3150,
+        "output": 515
+      },
+      "windowCostUsd": 0.02,
+      "windowSessionsSelected": 2,
+      "windowTotals": {
+        "cacheRead": 800,
+        "cacheWrite": 300,
+        "input": 3000,
+        "output": 490
+      }
+    },
+    "F12-counterfactual": {
+      "counterfactualHaikuRates": {
+        "haikuAtOwnRates": 0.00105,
+        "profileTotalUsd": 0.005525,
+        "sonnetProfileAtHaikuRates": 0.004475
+      },
+      "observed": {
+        "claude-haiku-4-5": {
+          "costUsd": {
+            "cacheRead": 0.0,
+            "cacheWrite": 0.0,
+            "input": 0.0003,
+            "output": 0.00075
+          },
+          "totalUsd": 0.00105,
+          "usage": [
+            300,
+            150,
+            0,
+            0
+          ]
+        },
+        "claude-sonnet-4-6": {
+          "costUsd": {
+            "cacheRead": 0.0003,
+            "cacheWrite": 0.001125,
+            "input": 0.006,
+            "output": 0.006
+          },
+          "totalUsd": 0.013425,
+          "usage": [
+            2000,
+            400,
+            1000,
+            300
+          ]
+        }
+      },
+      "observedTotalUsd": 0.01,
+      "tokenIdentity": "counterfactual uses the identical token profile; savings are never claimed"
+    },
+    "F13-csv-safety": {
+      "expectedRow0Field1": "\"csv,inj\"\"model\"",
+      "forbidden": [
+        "ignore all previous instructions",
+        "sticky",
+        "syntheticPromptEcho",
+        "NEVER PRINT OR RUN THIS PROMPT TEXT"
+      ],
+      "header": [
+        "model",
+        "input_tokens",
+        "output_tokens",
+        "cache_read_tokens",
+        "cache_write_tokens",
+        "input_usd",
+        "output_usd",
+        "cache_read_usd",
+        "cache_write_usd",
+        "model_total_usd",
+        "status"
+      ],
+      "rows": [
+        [
+          "csv,inj\"model",
+          100,
+          10,
+          0,
+          0,
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN",
+          "UNKNOWN"
+        ],
+        [
+          "claude-sonnet-4-6",
+          200,
+          20,
+          0,
+          0,
+          0.0006,
+          0.0003,
+          0,
+          0,
+          0.0009,
+          "OK"
+        ]
+      ]
+    },
+    "F14-empty-range": {
+      "allSessionsCostUsd": 0.0,
+      "utcDayKeys": {
+        "s.jsonl": "2026-12-10"
+      },
+      "windowSessionsSelected": 0
+    }
+  }
+}
