@@ -11,7 +11,7 @@ const ROOT = path.resolve(HERE, "..", "..");
 describe("resolveExpectations", () => {
   const prompts = {
     litePos: [{ id: "L1", text: "a" }],
-    liteNeg: [{ id: "LN1", text: "b" }],
+    liteNeg: [{ id: "LN1", text: "b" }, { id: "LN11", text: "csv" }, { id: "LN13", text: "noscan" }],
     paidPos: [{ id: "P1", text: "c" }],
     paidNeg: [{ id: "PN1", text: "d" }],
   };
@@ -21,8 +21,9 @@ describe("resolveExpectations", () => {
     expect(e["L1"]).toEqual({ expect: "lite", mustNot: ["real-agent-cost-paid"] });
     expect(e["P1"]).toEqual({ expect: "none", mustNot: ["real-agent-cost-lite"] });
     expect(e["LN1"].expect).toBe("none");
+    expect(e["LN11"].expect).toBe("none");
     expect(e["PN1"].expect).toBe("none");
-    expect(Object.keys(e)).toHaveLength(4);
+    expect(Object.keys(e)).toHaveLength(6);
   });
 
   it("paid-standalone: paid covers single sessions, so lite positives expect paid", () => {
@@ -37,6 +38,14 @@ describe("resolveExpectations", () => {
     expect(co["L1"]).toEqual({ expect: "lite", mustNot: ["real-agent-cost-paid"] });
     expect(co["P1"]).toEqual({ expect: "paid", mustNot: ["real-agent-cost-lite"] });
     expect(co["LN1"]).toEqual({ expect: "none", mustNot: ["real-agent-cost-lite", "real-agent-cost-paid"] });
+    expect(co["LN11"]).toEqual({ expect: "none", mustNot: ["real-agent-cost-lite"] });
+  });
+
+  it("unservable paid asks (no explicit files) are refusals in every scenario", () => {
+    for (const scen of ["lite-standalone", "paid-standalone", "coexistence"]) {
+      const e = resolveExpectations(scen, prompts);
+      expect(e["LN13"]).toEqual({ expect: "none", mustNot: ["real-agent-cost-lite"] });
+    }
   });
 
   it("unknown scenario throws", () => {

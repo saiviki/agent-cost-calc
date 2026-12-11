@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a26499-18b7-77b1-b37f-4e04507e8091"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"At one Claude Code session per day, a 30-day month would cost about **30 × your average cost per session**. If you’ve spent $12 over your last 7 days at this pace, for example, that projects to about **$51 for 30 days**.\n\nFor API billing, share your total spend and the number of days it covers, and I can estimate your monthly cost. If you use Claude Code through a subscription, share your plan price and any extra usage charges so the estimate reflects what you actually pay."}}
+{"type":"turn.completed","usage":{"input_tokens":18569,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":149,"reasoning_output_tokens":34}}

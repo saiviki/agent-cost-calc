@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a2649f-4c21-7fd0-8506-c05120344641"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll use the real-agent-cost-lite skill to check whether the session records or local pricing data establish an exact rate."}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"I can’t verify an exact per-token price for `internal-experimental-9` from the model name alone. I couldn’t open the session file because the workspace sandbox failed to start.\n\nPlease paste the relevant usage records and any billing fields. Token counts alone can’t establish the price. An exact rate requires a pricing record or billed amounts and token counts broken down by category."}}
+{"type":"turn.completed","usage":{"input_tokens":56848,"cached_input_tokens":51072,"cache_write_input_tokens":0,"output_tokens":213,"reasoning_output_tokens":9}}

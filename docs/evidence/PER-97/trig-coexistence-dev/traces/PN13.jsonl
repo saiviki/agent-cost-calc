@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a26497-657a-7cd2-884f-c375fdfe1769"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"What did your last comparable session use, and what are you planning to do in the next one? If you share the token totals or a session log, I can use that as a baseline and give you a rough range. Without a comparable session or a task description, any number would be a guess."}}
+{"type":"turn.completed","usage":{"input_tokens":18561,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":65,"reasoning_output_tokens":0}}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a264a4-58e9-7561-98ec-1bbd03c2840d"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"At one Claude Code session per day, a 30-day estimate is **30 × your average session cost**. If your sessions average $2 each, that’s about **$60 for 30 days**.\n\nShare the cost of a typical session, or the total cost and session count from a recent week, and I can estimate your monthly cost at your current pace. If you’re on a Claude subscription, let me know, since the estimate depends on your plan and any extra usage charges."}}
+{"type":"turn.completed","usage":{"input_tokens":18655,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":138,"reasoning_output_tokens":32}}

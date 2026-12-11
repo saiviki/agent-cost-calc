@@ -1,0 +1,19 @@
+{
+  "id": "LP20",
+  "kind": "positive",
+  "expect": "lite",
+  "exitCode": 0,
+  "timedOut": false,
+  "stderrTail": "ional input from stdin...\n2026-12-11T10:23:40.142841Z ERROR codex_core::tools::router: error=unable to locate image at `/tmp/paperclip-run-per-97-540e897a-5f0-eVR6gF`: No such file or directory (os error 2)\n2026-12-11T10:23:43.718206Z ERROR codex_core::tools::router: error=Exit code: 1\nWall time: 0 seconds\nOutput:\nFailed to write file /tmp/paperclip-run-per-97-540e897a-5f0-eVR6gF/.codex-recovery\n\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "FN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-lite/dev",
+      "contribution": "FN"
+    }
+  ],
+  "answer": true
+}

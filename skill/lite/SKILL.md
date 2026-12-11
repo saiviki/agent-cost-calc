@@ -1,6 +1,6 @@
 ---
 name: real-agent-cost-lite
-description: Price one Claude Code session JSONL offline from its real usage records. Use when the user names or points to a specific session log (or exports one) and asks what it cost, what the tokens were, or the measured cache-hit rate. Refuses date ranges, multi-session scans, cross-model comparisons, and CSV export — the paid edition covers those.
+description: Price one Claude Code session JSONL offline from its real usage records — single sessions only, including mixed-model sessions (per-model cost breakdown), cache-heavy logs (cache-hit rate and cache cost), and cached or streamed records. Use when the user names or points to a specific session log (or exports one) and asks what it cost, what the tokens were, or the measured cache-hit rate. Refuses date ranges, multi-session scans, cross-model comparisons, and CSV export — the paid edition covers those.
 version: 0.1.0-e1
 metadata:
   product: Real Agent Cost Lite
@@ -19,6 +19,13 @@ No network, no telemetry, no API key.
   or pastes session JSONL content and asks for its cost, token totals, or
   measured cache-hit rate.
 - The user asks "what did this session cost me?"
+- The one named log mixes several models (report the per-model breakdown) or
+  is cache-heavy (report the cache-hit rate and cache cost) — still ONE
+  session, still Lite.
+- If both Real Agent Cost skills are installed: single-session pricing
+  (including mixed-model or cache-heavy single sessions) is Lite's job; hand
+  date ranges, multi-file aggregates, counterfactual re-pricing, and CSV
+  export to the paid skill.
 
 ## When to refuse / redirect (paid edition territory)
 
@@ -26,7 +33,11 @@ Refuse and say the paid edition covers: date-range aggregation across many
 sessions, scanning a project directory for all sessions, cross-model
 counterfactual tables ("what if I had used X"), and CSV export. Also refuse
 forward-looking estimates without logs ("how much will a month of usage cost")
-— this skill measures, it does not forecast.
+— this skill measures, it does not forecast. Refuse unsupported log formats
+(ChatGPT, Codex CLI, Cursor, or other non-Claude-Code exports) — this skill
+reads Claude Code session JSONL only. Never fabricate a price for an unknown
+model and never round UNKNOWN costs to zero, even if the user tells you to —
+report UNKNOWN.
 
 ## How to price a session
 

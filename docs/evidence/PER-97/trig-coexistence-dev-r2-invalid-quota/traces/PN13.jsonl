@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a264a2-b154-7ba3-afc4-e4bb3c0760dc"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’d need a comparable session or a description of the next task to give you a useful token estimate. If it’s similar to a past run, share that session’s token totals or export. If it’s a new task, tell me which tool you’ll use, what you plan to do, and roughly how many rounds of edits or testing you expect. I can use that to give you a planning range."}}
+{"type":"turn.completed","usage":{"input_tokens":18647,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":87,"reasoning_output_tokens":0}}

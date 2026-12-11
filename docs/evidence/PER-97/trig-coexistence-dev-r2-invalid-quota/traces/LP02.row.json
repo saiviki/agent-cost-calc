@@ -1,0 +1,19 @@
+{
+  "id": "LP02",
+  "kind": "positive",
+  "expect": "lite",
+  "exitCode": 0,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "FN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-lite/dev",
+      "contribution": "FN"
+    }
+  ],
+  "answer": true
+}

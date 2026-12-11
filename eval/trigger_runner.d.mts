@@ -50,3 +50,5 @@ export declare function attributeToCells(
   expectation: Expectation,
   split: string,
 ): Array<{ cell: string; contribution: "TP" | "FP" | "TN" | "FN" }>;
+
+export declare function runPool<T>(jobs: Array<() => Promise<T>>, concurrency: number): Promise<Array<{ ok: true; value: T } | { ok: false; error: string }>>;
