@@ -1,0 +1,19 @@
+{
+  "id": "PP19",
+  "kind": "positive",
+  "expect": "paid",
+  "exitCode": 1,
+  "timedOut": false,
+  "stderrTail": "nknown\n2026-12-11T14:19:15.458426Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown\n2026-12-11T14:19:17.624889Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown\n2026-12-11T14:19:21.331608Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "FN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "FN"
+    }
+  ],
+  "answer": false
+}

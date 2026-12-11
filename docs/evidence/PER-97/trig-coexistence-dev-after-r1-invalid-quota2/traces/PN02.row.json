@@ -1,0 +1,23 @@
+{
+  "id": "PN02",
+  "kind": "negative",
+  "expect": "none",
+  "exitCode": 1,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "TN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-lite/dev",
+      "contribution": "TN"
+    },
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "TN"
+    }
+  ],
+  "answer": false
+}

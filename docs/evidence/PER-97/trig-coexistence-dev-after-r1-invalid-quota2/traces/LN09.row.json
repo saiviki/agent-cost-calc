@@ -1,0 +1,23 @@
+{
+  "id": "LN09",
+  "kind": "negative",
+  "expect": "none",
+  "exitCode": 1,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n2026-12-11T14:19:27.005809Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "TN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-lite/dev",
+      "contribution": "TN"
+    },
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "TN"
+    }
+  ],
+  "answer": false
+}
