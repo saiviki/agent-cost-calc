@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a264a0-4abc-7151-95c9-8d98b3959d47"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Which model? For 1 million uncached input tokens, the cost is the model’s listed input price per million tokens."}}
+{"type":"turn.completed","usage":{"input_tokens":18650,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":50,"reasoning_output_tokens":19}}

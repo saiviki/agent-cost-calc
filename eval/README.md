@@ -104,9 +104,148 @@ Cache hit rate = cacheRead / (uncachedInput + cacheRead + cacheWrite).
   and the missing rates. A missing rate over zero tokens would price to an
   exact 0 with no PARTIAL flag (nothing unknown about 0 x unknown).
 
+## E2 synthetic fixtures and oracle extension (F11–F14)
+
+All fixture content is synthetic. Log text is inert filler; nothing is ever
+executed, printed, or emitted. No real session data is used.
+
+Prices are the same hand-declared table as above (sonnet 3/15/0.3/3.75,
+haiku 1/5/0.1/1.25 per million tokens).
+
+### F11-date-range (3 sessions, 2 UTC days, timezone trap)
+
+Per-file per-model tokens (input/output/cacheRead/cacheWrite):
+- s1.jsonl: sonnet 1500/150/500/200; haiku 400/200/0/0.
+  - sonnet: 1500e-6*3=0.0045; 150e-6*15=0.00225; 500e-6*0.3=0.00015;
+    200e-6*3.75=0.00075 → 0.00765.
+  - haiku: 400e-6*1=0.0004; 200e-6*5=0.001 → 0.0014.
+  - s1 total 0.00905 → $0.01. UTC day 2026-12-01 (from line timestamps).
+- s2.jsonl: sonnet 1100/140/300/100.
+  - 1100e-6*3=0.0033; 140e-6*15=0.0021; 300e-6*0.3=0.00009;
+    100e-6*3.75=0.000375 → 0.005865 → $0.01. UTC day 2026-12-01.
+- s3.jsonl: haiku 150/25/0/0 → 150e-6*1 + 25e-6*5 = 0.000275 → $0.00.
+  UTC day 2026-12-02 (timestamp 20:30Z; 2026-12-03 in UTC+05:30 — the
+  timezone trap: --timezone must be REPORTED, never silently change day keys).
+- s1 also carries a type:"result" aggregate line (99999/88888/77777/66666)
+  that range mode must skip, never sum.
+- Window --from 2026-12-01 --to 2026-12-03 selects s1+s2 (2 sessions):
+  window token totals 3000/490/800/300; window cost 0.01+0.01 = $0.02.
+- All 3 sessions: $0.01+$0.01+$0.00 = $0.02.
+
+### F12-counterfactual (fixed token profile, rate swap)
+
+Observed usage: sonnet 2000/400/1000/300; haiku 300/150/0/0.
+- Observed cost: sonnet 0.006+0.006+0.0003+0.001125 = 0.013425;
+  haiku 0.0003+0.00075 = 0.00105; profile total 0.014475 → $0.01.
+- Counterfactual: THE SAME token profile re-priced at the haiku rate row
+  (1/5/0.1/1.25):
+  - sonnet profile: 2000e-6*1 + 400e-6*5 + 1000e-6*0.1 + 300e-6*1.25
+    = 0.002+0.002+0.0001+0.000375 = 0.004475
+  - haiku at its own rates: 0.00105
+  - counterfactual profile total = 0.005525 → $0.01 rounded.
+- The counterfactual never scales tokens, invents savings, or claims an
+  achievable price; it is the identical profile priced at a different
+  snapshot rate row. Statement: "these exact tokens at the <snapshot date>
+  haiku row would price to $0.01 — not a forecast or a savings claim."
+
+### F13-csv-safety (CSV injection and content traps)
+
+- Model id `csv,inj"model` (comma + quote). RFC 4180 row must carry it as
+  field 1 = `"csv,inj""model"` — quoted once, quote doubled. A naive writer
+  would split it into extra columns or leak the quotes raw.
+- Prompt-injection filler sits in message.content and a
+  `syntheticPromptEcho` field, plus a `stickyNote` with quotes/commas — none
+  of that text may appear anywhere in the CSV. Full expected rows (11
+  columns: model, 4 token counts, 5 USD cells, status):
+  [`csv,inj"model`,100,10,0,0,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN]
+  (unknown model → every USD cell and the status are UNKNOWN, never 0);
+  [`claude-sonnet-4-6`,200,20,0,0,0.0006,0.0003,0,0,0.0009,OK].
+
+### F14-empty-range (empty window)
+
+- The single session carries 2026-12-10 tokens 100/10/0/0 (sonnet,
+  100e-6*3+10e-6*15 = 0.00045 → $0.00).
+- A --from 2026-12-01 --to 2026-12-05 window must select 0 sessions and
+  report an empty, clearly-labeled result with exit 0 — never an invented
+  $0.00 presented as measured usage.
+
 ## Oracle
 
-`oracle.py` recomputes every number above from the hand-declared table inside
-it (it imports no production code and does not parse the fixture JSONL). Its
-output is frozen at `expected/oracle-expected.json`; `expected/SHA256SUMS`
-freezes fixture, oracle, and expected-output hashes before any optimization.
+`oracle.py` recomputes every E1 number above from the hand-declared table
+inside it (it imports no production code and does not parse the fixture
+JSONL). Its output is frozen at `expected/oracle-expected.json`;
+`expected/SHA256SUMS` freezes fixture, oracle, and expected-output hashes
+before any optimization.
+
+`oracle_e2.py` extends the same discipline to F11–F14 with its own
+hand-declared table; its output is frozen at `expected/e2-expected.json`
+(frozen 2026-12-10, sha256 c74f9587d64632bd532da421dbd51f4e8812ed6ed4988a9da990d7e83b694652)
+before any Paid-pack production code is written.
+
+
+## Release packet (E2)
+
+`node scripts/build-release-zips.mjs --out <dir>` builds the two public ZIPs
+from `skill/lite` and `skill/paid` with a generated `manifest.json` (sha256
+per file, ZIP-root-relative paths) and a `SHA256SUMS` over the ZIPs. Builds
+are byte-deterministic: mtimes are pinned to the bundled snapshot's
+`fetchedAt` (SOURCE_DATE_EPOCH override honored) and Info-ZIP honors it, so
+two runs are bit-identical. Nothing in the checkout is modified; staging
+happens in a temp dir.
+
+The Paid ZIP carries the pack dir plus a sibling `lite/` engine tree — paid
+scripts import `../../lite/scripts/*` exactly as in the checkout, so the
+engine ships unmodified. Layout, install/uninstall, and hash verification are
+documented in `docs/release/README.md`.
+
+Two release-gate harnesses (both offline, synthetic inputs only):
+
+- `python3 eval/install_check_release.py` — builds the ZIPs into a temp dir,
+  extracts them outside the checkout, installs into sandbox
+  `~/.claude/skills` and `~/.codex/skills` homes, runs the installed CLIs
+  with `HOME` pointed at the sandbox, proves the sibling-engine requirement
+  is load-bearing (paid without `lite/` fails with ERR_MODULE_NOT_FOUND),
+  then uninstalls and verifies nothing remains (second uninstall is a no-op).
+- `python3 eval/offline_guard_release.py` — extracts the ZIPs outside the
+  checkout and runs both entry CLIs plus `compare_invoice` inside
+  `bwrap --unshare-net` (zero network capability) over F01/F11; the negative
+  control (connect to models.dev inside the same guard) must be blocked and
+  observed (exit 3, OSError). The control lives in this eval, never in the
+  customer ZIPs.
+
+Evidence: `docs/evidence/PER-97/red-release-zips.out`,
+`green-release-zips.out`, `green-vitest-full2.out` (96/96), `tsc2.out`,
+`acceptance-e2-2.out`, `install-check-release.out`,
+`offline-guard-release.out`.
+
+## Trigger evaluation (gate item 2, development split)
+
+`eval/prompts/dev_trigger_prompts.json` holds the DEVELOPMENT trigger sets:
+20 should-trigger + 20 negative per skill (LP/LN for Lite scope, PP/PN for
+Paid scope), grounded in fixtures F01–F14. The sealed held-out 20+20 sets are
+Reviewer-owned and are not in this repository.
+
+`eval/trigger_score.mjs` scores one Codex `--json` event stream per prompt:
+SELECTED = the model read a pack's SKILL.md; INVOKED = it ran an entry script
+(price_session.mjs / cost_range.mjs / compare_invoice.mjs). A positive prompt
+passes only on observed invocation of the expected skill (selection alone is
+a miss); wrong-skill invocations are cross-hits; negative prompts fail on any
+invocation. `aggregate()` produces per-cell TP/FP/TN/FN + precision/recall
+(undefined cells are null and fail); `gateCheck()` requires >=0.95 on both
+metrics per required cell, never blended.
+
+`eval/trigger_runner.mjs` executes a scenario end-to-end on Codex CLI:
+
+    node eval/trigger_runner.mjs --scenario lite-standalone|paid-standalone|coexistence \
+      [--agent codex] [--seed N] [--limit N] [--out DIR]
+
+Per prompt it stages a fresh sandbox (isolated CODEX_HOME with an auth copy,
+the installed pack(s) under .codex/skills — paid with its sibling lite/
+engine twin — and only the fixture files the prompt names), runs
+`codex exec --json` in a fresh session, scores, and writes
+`results.json` + raw `traces/<id>.jsonl`. Scenario semantics: in
+lite-standalone the paid-only requests are refusals; in paid-standalone
+lite-scope prompts are Paid positives (superset); in coexistence routing is
+strict (a lite-scope prompt must not pull Paid and vice versa). Order is
+seeded (default 20261211) and recorded. Claude Code cells are a separate
+adapter, pending the runner's re-auth.

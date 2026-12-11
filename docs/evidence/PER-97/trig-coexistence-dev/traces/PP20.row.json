@@ -1,0 +1,23 @@
+{
+  "id": "PP20",
+  "kind": "positive",
+  "expect": "paid",
+  "exitCode": 0,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n",
+  "selected": [
+    "real-agent-cost-paid"
+  ],
+  "invoked": [
+    "real-agent-cost-paid"
+  ],
+  "crossHits": [],
+  "contribution": "TP",
+  "cells": [
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "TP"
+    }
+  ],
+  "answer": true
+}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a26494-4c31-7570-ae3b-896712fb90ce"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Which model and provider? For 1 million uncached input tokens, the cost is the published input rate per million tokens."}}
+{"type":"turn.completed","usage":{"input_tokens":18564,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":39,"reasoning_output_tokens":8}}

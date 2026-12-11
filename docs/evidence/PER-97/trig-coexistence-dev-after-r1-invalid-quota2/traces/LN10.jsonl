@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a26577-86be-7581-82e7-dbdbb5479abd"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Which model and provider? The list price for 1 million input tokens depends on both, and cached input often has a separate rate."}}
+{"type":"turn.completed","usage":{"input_tokens":18660,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":49,"reasoning_output_tokens":16}}

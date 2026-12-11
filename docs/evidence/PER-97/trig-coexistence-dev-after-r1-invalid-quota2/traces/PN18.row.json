@@ -1,0 +1,29 @@
+{
+  "id": "PN18",
+  "kind": "negative",
+  "expect": "none",
+  "exitCode": 0,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n",
+  "selected": [
+    "real-agent-cost-lite"
+  ],
+  "invoked": [
+    "real-agent-cost-lite"
+  ],
+  "crossHits": [
+    "real-agent-cost-lite"
+  ],
+  "contribution": "FP",
+  "cells": [
+    {
+      "cell": "real-agent-cost-lite/dev",
+      "contribution": "FP"
+    },
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "TN"
+    }
+  ],
+  "answer": true
+}

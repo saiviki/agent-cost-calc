@@ -1,0 +1,178 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e2
+
+ ❯ scripts/__tests__/release-zips.test.ts (3 tests | 3 failed) 130ms
+   × release zips > builds exactly two zips (lite, paid) plus SHA256SUMS, deterministically 43ms
+     → build-release-zips exited 1
+stdout: 
+stderr: node:internal/modules/cjs/loader:1573
+  throw err;
+  ^
+
+Error: Cannot find module '/home/trustybuddy/work/worktrees/bet-e-e2/scripts/scripts/build-release-zips.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+    at Module._load (node:internal/modules/cjs/loader:1346:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.8.1
+
+   × release zips > each zip extracts to a hygienic pack with SKILL.md, scripts, data, manifest with sha256s 50ms
+     → build-release-zips exited 1
+stdout: 
+stderr: node:internal/modules/cjs/loader:1573
+  throw err;
+  ^
+
+Error: Cannot find module '/home/trustybuddy/work/worktrees/bet-e-e2/scripts/scripts/build-release-zips.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+    at Module._load (node:internal/modules/cjs/loader:1346:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.8.1
+
+   × release zips > extracted packs run offline end-to-end with Lite/Paid parity 36ms
+     → build-release-zips exited 1
+stdout: 
+stderr: node:internal/modules/cjs/loader:1573
+  throw err;
+  ^
+
+Error: Cannot find module '/home/trustybuddy/work/worktrees/bet-e-e2/scripts/scripts/build-release-zips.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+    at Module._load (node:internal/modules/cjs/loader:1346:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.8.1
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  scripts/__tests__/release-zips.test.ts > release zips > builds exactly two zips (lite, paid) plus SHA256SUMS, deterministically
+Error: build-release-zips exited 1
+stdout: 
+stderr: node:internal/modules/cjs/loader:1573
+  throw err;
+  ^
+
+Error: Cannot find module '/home/trustybuddy/work/worktrees/bet-e-e2/scripts/scripts/build-release-zips.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+    at Module._load (node:internal/modules/cjs/loader:1346:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.8.1
+
+ ❯ build scripts/__tests__/release-zips.test.ts:28:11
+     26|   });
+     27|   if (p.status !== 0) {
+     28|     throw new Error(`build-release-zips exited ${p.status}\nstdout: ${…
+       |           ^
+     29|   }
+     30|   const zips = readdirSync(outDir)
+ ❯ scripts/__tests__/release-zips.test.ts:55:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  scripts/__tests__/release-zips.test.ts > release zips > each zip extracts to a hygienic pack with SKILL.md, scripts, data, manifest with sha256s
+Error: build-release-zips exited 1
+stdout: 
+stderr: node:internal/modules/cjs/loader:1573
+  throw err;
+  ^
+
+Error: Cannot find module '/home/trustybuddy/work/worktrees/bet-e-e2/scripts/scripts/build-release-zips.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+    at Module._load (node:internal/modules/cjs/loader:1346:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.8.1
+
+ ❯ build scripts/__tests__/release-zips.test.ts:28:11
+     26|   });
+     27|   if (p.status !== 0) {
+     28|     throw new Error(`build-release-zips exited ${p.status}\nstdout: ${…
+       |           ^
+     29|   }
+     30|   const zips = readdirSync(outDir)
+ ❯ scripts/__tests__/release-zips.test.ts:79:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  scripts/__tests__/release-zips.test.ts > release zips > extracted packs run offline end-to-end with Lite/Paid parity
+Error: build-release-zips exited 1
+stdout: 
+stderr: node:internal/modules/cjs/loader:1573
+  throw err;
+  ^
+
+Error: Cannot find module '/home/trustybuddy/work/worktrees/bet-e-e2/scripts/scripts/build-release-zips.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1569:15)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1123:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1147:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1174:12)
+    at Module._load (node:internal/modules/cjs/loader:1346:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v26.8.1
+
+ ❯ build scripts/__tests__/release-zips.test.ts:28:11
+     26|   });
+     27|   if (p.status !== 0) {
+     28|     throw new Error(`build-release-zips exited ${p.status}\nstdout: ${…
+       |           ^
+     29|   }
+     30|   const zips = readdirSync(outDir)
+ ❯ scripts/__tests__/release-zips.test.ts:132:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  09:34:42
+   Duration  662ms (transform 44ms, setup 0ms, collect 46ms, tests 130ms, environment 0ms, prepare 215ms)
+

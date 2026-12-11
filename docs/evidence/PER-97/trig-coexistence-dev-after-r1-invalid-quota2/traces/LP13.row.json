@@ -1,0 +1,19 @@
+{
+  "id": "LP13",
+  "kind": "positive",
+  "expect": "lite",
+  "exitCode": 1,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n2026-12-11T14:18:29.984989Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "FN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-lite/dev",
+      "contribution": "FN"
+    }
+  ],
+  "answer": false
+}

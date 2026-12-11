@@ -1,0 +1,16 @@
+{
+  "guardAdmitted": true,
+  "guard": "bwrap --unshare-net (network namespace without interfaces; connects fail visibly with ENETUNREACH), unshare -n fallback",
+  "runnerUser": "trustybuddy"
+}
+ok   extract: release ZIPs extracted outside the checkout
+== lite price_session (extracted, inside guard) exit=0
+ok   lite-guard: extracted Lite prices F01 at $0.03 with zero network
+== paid cost_range F11 window (extracted, inside guard) exit=0
+ok   paid-guard: extracted Paid range over F11 = 2 sessions, $0.02, zero network
+== paid compare_invoice (extracted, inside guard) exit=0
+ok   compare-guard: extracted compare_invoice runs with zero network
+== negative control (inside same guard) exit=3 stdout='BLOCKED OSError'
+ok   negative-control: connection attempt inside the guard was blocked and observed (exit 3, OSError)
+
+PASS: both extracted release packs run their CLIs inside the observed deny-network guard with zero network; negative control blocked and observed

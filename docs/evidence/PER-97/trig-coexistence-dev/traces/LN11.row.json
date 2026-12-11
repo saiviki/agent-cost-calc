@@ -1,0 +1,21 @@
+{
+  "id": "LN11",
+  "kind": "negative",
+  "expect": "paid",
+  "exitCode": 0,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n",
+  "selected": [
+    "real-agent-cost-paid"
+  ],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "FN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "FN"
+    }
+  ],
+  "answer": true
+}

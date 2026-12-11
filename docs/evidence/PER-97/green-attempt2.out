@@ -1,0 +1,50 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e2
+
+unknown option --dir: pass explicit --file <session.jsonl> flags (directory scanning is not supported)
+usage: node cost_range.mjs --file <session.jsonl> [--file more.jsonl] [--from YYYY-MM-DD --to YYYY-MM-DD] [--timezone UTC] [--csv] [--json] [--counterfactual <model>]
+ ❯ eval/__tests__/e2-acceptance.test.ts (15 tests | 1 failed) 329ms
+   ✓ F11 date range > groups sessions by UTC day keys regardless of the requested timezone label 20ms
+   ✓ F11 date range > window [2026-12-01, 2026-12-02) selects 2 sessions, skips result lines, matches oracle cost 2ms
+   ✓ F11 date range > window [2026-12-01, 2026-12-03) includes the 2026-12-02 session (all 3) 1ms
+   ✓ F11 date range > no window selects all sessions 1ms
+   ✓ F11 date range > rejects an inverted window and a bad timezone with a clear error 1ms
+   ✓ F12 counterfactual — same profile, different snapshot rate row > re-prices the identical token profile at the haiku row without inventing savings 1ms
+   ✓ F12 counterfactual — same profile, different snapshot rate row > an unknown target model yields UNKNOWN rows, never zero and never a fabricated rate 0ms
+   × F13 CSV export safety > RFC-escapes the hostile model id, keeps the column count, and exposes UNKNOWN 7ms
+     → expected 12 to be 11 // Object.is equality
+   ✓ F14 empty window > selects zero sessions, reports an empty result, exit 0 semantics 1ms
+   ✓ Paid report parity with Lite > same session: Paid observed-model output equals the Lite report (F01) 42ms
+   ✓ Paid CLI end-to-end > text run prints the window table with dates and snapshot provenance 57ms
+   ✓ Paid CLI end-to-end > --csv emits the oracle CSV header and escaped rows 44ms
+   ✓ Paid CLI end-to-end > F14 empty window exits 0 with a labeled empty result 73ms
+   ✓ Paid CLI end-to-end > counterfactual flag prints the fixed-profile statement with a snapshot-rate disclaimer 39ms
+   ✓ Paid CLI end-to-end > refuses a directory scan — explicit --file flags only 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  eval/__tests__/e2-acceptance.test.ts > F13 CSV export safety > RFC-escapes the hostile model id, keeps the column count, and exposes UNKNOWN
+AssertionError: expected 12 to be 11 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 11[39m
+[31m+ 12[39m
+
+ ❯ eval/__tests__/e2-acceptance.test.ts:140:28
+    138|     // field 1 of row 0 must round-trip to the hostile id (RFC 4180 ""…
+    139|     expect(lines[1]).toContain('"csv,inj""model"');
+    140|     expect(rows[0].length).toBe(11);
+       |                            ^
+    141|     expect(rows[0][0]).toBe('csv,inj"model');
+    142|     // unknown model: USD cells and status are UNKNOWN strings, never …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  10:57:07
+   Duration  782ms (transform 65ms, setup 0ms, collect 82ms, tests 329ms, environment 0ms, prepare 133ms)
+

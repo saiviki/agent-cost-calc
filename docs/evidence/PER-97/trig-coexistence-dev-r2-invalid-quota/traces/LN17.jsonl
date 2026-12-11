@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a264a3-2d85-7a62-82be-3bd4f8b53684"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll read `session.jsonl` and summarize the conversation it records."}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"I couldn’t read `session.jsonl` because the workspace sandbox failed to start. Upload the file or paste its contents here, and I’ll summarize the conversation, including the main decisions and any unresolved questions."}}
+{"type":"turn.completed","usage":{"input_tokens":76168,"cached_input_tokens":65024,"cache_write_input_tokens":0,"output_tokens":179,"reasoning_output_tokens":0}}

@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a2649f-96bc-7193-a140-63a259e4db2b"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll use the real-agent-cost-lite skill to calculate the USD total from the session’s usage records."}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"Total cost (USD) unavailable. The shell sandbox failed to start, so I couldn’t read `session.jsonl`."}}
+{"type":"turn.completed","usage":{"input_tokens":76271,"cached_input_tokens":65024,"cache_write_input_tokens":0,"output_tokens":167,"reasoning_output_tokens":0}}

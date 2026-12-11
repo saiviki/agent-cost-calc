@@ -1,0 +1,19 @@
+{
+  "id": "PP10",
+  "kind": "positive",
+  "expect": "paid",
+  "exitCode": 0,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n2026-12-11T10:25:55.300600Z ERROR codex_core::tools::router: error=Exit code: 1\nWall time: 0 seconds\nOutput:\nFailed to write file /tmp/paperclip-run-per-97-540e897a-5f0-eVR6gF/.keep\n\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "FN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "FN"
+    }
+  ],
+  "answer": true
+}

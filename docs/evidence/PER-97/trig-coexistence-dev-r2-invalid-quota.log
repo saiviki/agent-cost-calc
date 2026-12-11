@@ -1,0 +1,166 @@
+== PP07 (positive, expect paid)
+== LP18 (positive, expect lite)
+== LN16 (negative, expect none)
+== PN03 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LN05 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LP04 (positive, expect lite)
+   invoked=[] contribution=TN exit=0
+== PN18 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== PN05 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PP03 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PP18 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== LP05 (positive, expect lite)
+   invoked=[] contribution=TN exit=0
+== LP08 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== LN11 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LP19 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== PP08 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PN15 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LP06 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== PP12 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== PN12 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LP10 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== PN11 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LN10 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LN03 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LN20 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PN20 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LN06 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PN02 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LP03 (positive, expect lite)
+   invoked=[] contribution=TN exit=0
+== PP04 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== LP11 (positive, expect lite)
+   invoked=[] contribution=TN exit=0
+== LP09 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== PN16 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== PN08 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LP20 (positive, expect lite)
+   invoked=[] contribution=TN exit=0
+== PP02 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PN01 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LP16 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== LP13 (positive, expect lite)
+   invoked=[] contribution=TN exit=0
+== LP12 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== LN14 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== PP05 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== LP15 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== PN17 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LN19 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== PP06 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== PP01 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== LN12 (negative, expect paid)
+   invoked=[] contribution=FN exit=0
+== PN14 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LP07 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== LP01 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== LN18 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LN08 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PP14 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PN19 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PP15 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PN04 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PP09 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PP11 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== PN13 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LN07 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LP14 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== LP02 (positive, expect lite)
+   invoked=[] contribution=FN exit=0
+== PP10 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PP16 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== LN17 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PP13 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PP20 (positive, expect paid)
+   invoked=[] contribution=FN exit=0
+== PN06 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PN09 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== PP19 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== LN02 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LN13 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== LP17 (positive, expect lite)
+   invoked=[] contribution=TN exit=0
+== LN15 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== PP17 (positive, expect paid)
+   invoked=[] contribution=TN exit=0
+== LN09 (negative, expect none)
+   invoked=[] contribution=FN exit=0
+== PN10 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LN01 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== PN07 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+== LN04 (negative, expect none)
+   invoked=[] contribution=TN exit=0
+   invoked=[] contribution=TN exit=0
+   invoked=[] contribution=TN exit=0
+   invoked=[] contribution=TN exit=0
+
+results: /home/trustybuddy/work/worktrees/bet-e-e2/docs/evidence/PER-97/trig-coexistence-dev-r2/results.json
+real-agent-cost-paid/dev: TP=0 FP=0 TN=36 FN=21 precision=undefined recall=0.000
+real-agent-cost-lite/dev: TP=0 FP=0 TN=39 FN=20 precision=undefined recall=0.000
+GATE FAIL: real-agent-cost-lite/dev: undefined metric; real-agent-cost-paid/dev: undefined metric
+runner-exit=1

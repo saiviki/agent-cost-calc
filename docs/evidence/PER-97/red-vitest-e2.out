@@ -1,0 +1,27 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e2
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  eval/__tests__/e2-acceptance.test.ts [ eval/__tests__/e2-acceptance.test.ts ]
+Error: Cannot find module '../../skill/paid/scripts/range.mjs' imported from '/home/trustybuddy/work/worktrees/bet-e-e2/eval/__tests__/e2-acceptance.test.ts'
+ ❯ eval/__tests__/e2-acceptance.test.ts:13:1
+     11| import { loadPricing } from "../../skill/lite/scripts/pricing.mjs";
+     12| import { buildReport } from "../../skill/lite/scripts/report.mjs";
+     13| import { buildRange } from "../../skill/paid/scripts/range.mjs";
+       | ^
+     14| import { counterfactual } from "../../skill/paid/scripts/counterfactua…
+     15| import { toCsv } from "../../skill/paid/scripts/csv.mjs";
+
+Caused by: Error: Failed to load url ../../skill/paid/scripts/range.mjs (resolved id: ../../skill/paid/scripts/range.mjs) in /home/trustybuddy/work/worktrees/bet-e-e2/eval/__tests__/e2-acceptance.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22739:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  10:52:33
+   Duration  445ms (transform 53ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 139ms)
+

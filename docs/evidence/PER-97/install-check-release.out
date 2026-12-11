@@ -1,0 +1,18 @@
+ok   build: release ZIPs built into a temp dir outside the checkout
+ok   extract: both ZIPs extracted outside the checkout
+ok   install/claude-code: lite installed with frontmatter real-agent-cost-lite
+ok   install/claude-code: installed lite script prices F01 ($0.03) with sandbox HOME
+ok   install/claude-code: paid installed with frontmatter real-agent-cost-paid and sibling lite/ engine
+ok   install/claude-code: installed paid script prices F01 ($0.03) with sandbox HOME
+ok   install/claude-code/negative: paid without sibling engine fails loudly (ERR_MODULE_NOT_FOUND) — install doc requirement is real
+ok   uninstall/claude-code: all three installed trees removed; nothing remains
+ok   uninstall/claude-code: second uninstall is a clean no-op
+ok   install/codex-cli: lite installed with frontmatter real-agent-cost-lite
+ok   install/codex-cli: installed lite script prices F01 ($0.03) with sandbox HOME
+ok   install/codex-cli: paid installed with frontmatter real-agent-cost-paid and sibling lite/ engine
+ok   install/codex-cli: installed paid script prices F01 ($0.03) with sandbox HOME
+ok   install/codex-cli/negative: paid without sibling engine fails loudly (ERR_MODULE_NOT_FOUND) — install doc requirement is real
+ok   uninstall/codex-cli: all three installed trees removed; nothing remains
+ok   uninstall/codex-cli: second uninstall is a clean no-op
+
+PASS: release ZIPs install, run, and uninstall cleanly on both runner skill dirs (from extracted packages outside the checkout)

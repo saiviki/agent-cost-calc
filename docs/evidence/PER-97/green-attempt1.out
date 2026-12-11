@@ -1,0 +1,154 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e2
+
+unknown option --dir: pass explicit --file <session.jsonl> flags (directory scanning is not supported)
+usage: node cost_range.mjs --file <session.jsonl> [--file more.jsonl] [--from YYYY-MM-DD --to YYYY-MM-DD] [--timezone UTC] [--csv] [--json] [--counterfactual <model>]
+ ❯ eval/__tests__/e2-acceptance.test.ts (14 tests | 6 failed) 335ms
+   ✓ F11 date range > groups sessions by UTC day keys regardless of the requested timezone label 20ms
+   × F11 date range > window [2026-12-01, 2026-12-03) selects 2 sessions, skips result lines, matches oracle cost 9ms
+     → expected [ { name: 's1.jsonl', …(13) }, …(2) ] to have a length of 2 but got 3
+   ✓ F11 date range > no window selects all sessions 1ms
+   ✓ F11 date range > rejects an inverted window and a bad timezone with a clear error 1ms
+   × F12 counterfactual — same profile, different snapshot rate row > re-prices the identical token profile at the haiku row without inventing savings 2ms
+     → expected undefined to deeply equal [ 2000, 400, 1000, 300 ]
+   ✓ F12 counterfactual — same profile, different snapshot rate row > an unknown target model yields UNKNOWN rows, never zero and never a fabricated rate 0ms
+   × F13 CSV export safety > RFC-escapes the hostile model id, keeps the column count, and exposes UNKNOWN 3ms
+     → expected 'claude-sonnet-4-6,200,20,0,0,0.0006,0…' to contain '"csv,inj""model"'
+   × F14 empty window > selects zero sessions, reports an empty result, exit 0 semantics 1ms
+     → expected +0 to be null
+   ✓ Paid report parity with Lite > same session: Paid observed-model output equals the Lite report (F01) 40ms
+   ✓ Paid CLI end-to-end > text run prints the window table with dates and snapshot provenance 61ms
+   × Paid CLI end-to-end > --csv emits the oracle CSV header and escaped rows 42ms
+     → expected 'model,input_tokens,output_tokens,cach…' to contain '"csv,inj""model"'
+   × Paid CLI end-to-end > F14 empty window exits 0 with a labeled empty result 60ms
+     → expected +0 to be null
+   ✓ Paid CLI end-to-end > counterfactual flag prints the fixed-profile statement with a snapshot-rate disclaimer 50ms
+   ✓ Paid CLI end-to-end > refuses a directory scan — explicit --file flags only 43ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  eval/__tests__/e2-acceptance.test.ts > F11 date range > window [2026-12-01, 2026-12-03) selects 2 sessions, skips result lines, matches oracle cost
+AssertionError: expected [ { name: 's1.jsonl', …(13) }, …(2) ] to have a length of 2 but got 3
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 2[39m
+[31m+ 3[39m
+
+ ❯ eval/__tests__/e2-acceptance.test.ts:56:24
+     54|       { from: "2026-12-01", to: "2026-12-03", timezone: "UTC" },
+     55|     );
+     56|     expect(r.sessions).toHaveLength(expected["F11-date-range"].windowS…
+       |                        ^
+     57|     expect(r.totals).toEqual(expected["F11-date-range"].windowTotals);
+     58|     expect(r.totalCostUsd).toBe(expected["F11-date-range"].windowCostU…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  eval/__tests__/e2-acceptance.test.ts > F12 counterfactual — same profile, different snapshot rate row > re-prices the identical token profile at the haiku row without inventing savings
+AssertionError: expected undefined to deeply equal [ 2000, 400, 1000, 300 ]
+
+[32m- Expected:[39m 
+[
+  2000,
+  400,
+  1000,
+  300,
+]
+
+[31m+ Received:[39m 
+undefined
+
+ ❯ eval/__tests__/e2-acceptance.test.ts:104:36
+    102|     expect(cf.disclaimer).toMatch(/not (a )?(forecast|savings)/i);
+    103|     // identity: the profile is byte-equal to the observed report's to…
+    104|     expect(cf.tokenProfile.sonnet).toEqual([2000, 400, 1000, 300]);
+       |                                    ^
+    105|   });
+    106| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  eval/__tests__/e2-acceptance.test.ts > F13 CSV export safety > RFC-escapes the hostile model id, keeps the column count, and exposes UNKNOWN
+AssertionError: expected 'claude-sonnet-4-6,200,20,0,0,0.0006,0…' to contain '"csv,inj""model"'
+
+Expected: [32m""csv,inj""model""[39m
+Received: [31m"claude-sonnet-4-6,200,20,0,0,0.0006,0.0003,0,0,0.0009,OK"[39m
+
+ ❯ eval/__tests__/e2-acceptance.test.ts:127:22
+    125|     const rows = lines.slice(1).map((l) => l.split(",").map((f) => f.r…
+    126|     // field 1 of row 0 must round-trip to the hostile id (RFC 4180 ""…
+    127|     expect(lines[1]).toContain('"csv,inj""model"');
+       |                      ^
+    128|     expect(rows[0].length).toBe(11);
+    129|     expect(rows[0][0]).toBe('csv,inj"model');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  eval/__tests__/e2-acceptance.test.ts > F14 empty window > selects zero sessions, reports an empty result, exit 0 semantics
+AssertionError: expected +0 to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+0
+
+ ❯ eval/__tests__/e2-acceptance.test.ts:153:28
+    151|     );
+    152|     expect(r.sessions).toHaveLength(0);
+    153|     expect(r.totalCostUsd).toBeNull();
+       |                            ^
+    154|     expect(r.notes.join(" ")).toMatch(/no sessions/i);
+    155|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  eval/__tests__/e2-acceptance.test.ts > Paid CLI end-to-end > --csv emits the oracle CSV header and escaped rows
+AssertionError: expected 'model,input_tokens,output_tokens,cach…' to contain '"csv,inj""model"'
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- "csv,inj""model"[39m
+[31m+ model,input_tokens,output_tokens,cache_read_tokens,cache_write_tokens,input_usd,output_usd,cache_read_usd,cache_write_usd,model_total_usd,status[39m
+[31m+ claude-sonnet-4-6,200,20,0,0,0.0006,0.0003,0,0,0.0009,OK[39m
+[31m+[39m
+[31m+[39m
+
+ ❯ eval/__tests__/e2-acceptance.test.ts:199:17
+    197|       "--csv",
+    198|     ], { encoding: "utf-8" });
+    199|     expect(out).toContain('"csv,inj""model"');
+       |                 ^
+    200|     expect(out.split("\n")[0]).toBe(expected["F13-csv-safety"].header.…
+    201|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  eval/__tests__/e2-acceptance.test.ts > Paid CLI end-to-end > F14 empty window exits 0 with a labeled empty result
+AssertionError: expected +0 to be null
+
+[32m- Expected:[39m 
+null
+
+[31m+ Received:[39m 
+0
+
+ ❯ eval/__tests__/e2-acceptance.test.ts:211:28
+    209|     const j = JSON.parse(out);
+    210|     expect(j.sessions).toHaveLength(0);
+    211|     expect(j.totalCostUsd).toBeNull();
+       |                            ^
+    212|   });
+    213| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 8 passed (14)
+   Start at  10:55:46
+   Duration  787ms (transform 66ms, setup 0ms, collect 82ms, tests 335ms, environment 0ms, prepare 133ms)
+

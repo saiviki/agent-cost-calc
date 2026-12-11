@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a264a0-7a7a-7ed1-b9e7-163290732f55"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Which agent should I use, and what were the costs and dates of your last two sessions? You can share the two session logs if you don’t have the costs handy.\n\nIf those sessions were typical, I’ll multiply their average cost by your usual number of sessions per week and by 52. With two sessions, that gives a rough annual estimate."}}
+{"type":"turn.completed","usage":{"input_tokens":18649,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":167,"reasoning_output_tokens":90}}

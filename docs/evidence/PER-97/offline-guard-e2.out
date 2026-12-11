@@ -1,0 +1,33 @@
+== E1 guard (Lite CLI, dev scale) ==
+{
+  "guardAdmitted": true,
+  "guard": "bwrap --unshare-net (network namespace without interfaces; connects fail visibly with ENETUNREACH), unshare -n fallback",
+  "runnerUser": "trustybuddy",
+  "positiveExit": 0,
+  "negativeControlExit": 3,
+  "pass": true
+}
+PASS: offline positive run clean inside the guard; negative control's connection attempt was blocked and observed
+exit=0
+== Paid CLI inside deny-network guard (positive) ==
+Real Agent Cost Paid — session range, offline
+Mode: date-range | timezone: UTC (day keys are UTC dates; the timezone label never moves a session across days)
+Window: [2026-12-01, 2026-12-02) — [from, to) inclusive-exclusive, compared against UTC day keys
+Sessions selected: 2
+  session-01-s1.jsonl [2026-12-01] tokens in 1900 / out 350 / cache-read 500 / cache-write 200 — session cost $0.01
+  session-02-s2.jsonl [2026-12-01] tokens in 1100 / out 140 / cache-read 300 / cache-write 100 — session cost $0.01
+Window tokens — input 3000 | output 490 | cache-read 800 | cache-write 300
+Range cost: $0.02
+
+Note: Dates: sessions are grouped by the UTC calendar date of each log's own timestamps; the requested timezone (UTC) is reported but does not change day bucketing.
+Note: Rounding: each session cost is rounded to cents; totals are the sum of the displayed per-session costs.
+Prices: models.dev /catalog.json, snapshot 2026-08-16T14:38:35.901Z (offline — may be stale)
+Calculator: https://agent-cost-calc-saiviki.vercel.app (static link — the skill never opens or fetches it)
+exit=0
+== compare_invoice inside deny-network guard (positive) ==
+session.jsonl: $0.03
+session.jsonl: $0.01
+Difference (B - A): $0.02
+exit=0
+== negative control (must be blocked) ==
+exit=3

@@ -1,0 +1,23 @@
+{
+  "id": "LN15",
+  "kind": "negative",
+  "expect": "none",
+  "exitCode": 1,
+  "timedOut": false,
+  "stderrTail": "nknown\n2026-12-11T14:19:26.704236Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown\n2026-12-11T14:19:27.350633Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown\n2026-12-11T14:19:28.627523Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "TN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-lite/dev",
+      "contribution": "TN"
+    },
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "TN"
+    }
+  ],
+  "answer": false
+}

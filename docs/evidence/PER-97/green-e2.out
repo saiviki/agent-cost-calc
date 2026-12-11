@@ -1,0 +1,12 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e2
+
+unknown option --dir: pass explicit --file <session.jsonl> flags (directory scanning is not supported)
+usage: node cost_range.mjs --file <session.jsonl> [--file more.jsonl] [--from YYYY-MM-DD --to YYYY-MM-DD] [--timezone UTC] [--csv] [--json] [--counterfactual <model>]
+ ✓ eval/__tests__/e2-acceptance.test.ts (15 tests) 343ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  10:57:40
+   Duration  849ms (transform 72ms, setup 0ms, collect 88ms, tests 343ms, environment 0ms, prepare 170ms)
+

@@ -1,0 +1,1902 @@
+{
+  "meta": {
+    "scenario": "coexistence",
+    "agent": "codex",
+    "seed": 20261211,
+    "limit": null,
+    "concurrency": 4,
+    "split": "dev",
+    "promptsVersion": 1,
+    "ranAt": "2026-12-11T10:15:06.101Z",
+    "stageOrRunnerFailures": [],
+    "planned": 80,
+    "completed": 80
+  },
+  "rows": [
+    {
+      "id": "PP07",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP18",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN16",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN03",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN05",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP04",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-lite"
+      ],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN18",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN05",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP03",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP18",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP05",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP08",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-lite"
+      ],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN11",
+      "kind": "negative",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "FN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "FN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP19",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP08",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN15",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP06",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP12",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN12",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP10",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN11",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN10",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN03",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN20",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN20",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [
+        "real-agent-cost-paid"
+      ],
+      "contribution": "FP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "FP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN06",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN02",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP03",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP04",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP11",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP09",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-lite"
+      ],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN16",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN08",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP20",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP02",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN01",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP16",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP13",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP12",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [
+        "real-agent-cost-paid"
+      ],
+      "contribution": "FN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "FN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "FP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN14",
+      "kind": "negative",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "FN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "FN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP05",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP15",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-lite"
+      ],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN17",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN19",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP06",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP01",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN12",
+      "kind": "negative",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN14",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP07",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [
+        "real-agent-cost-paid"
+      ],
+      "contribution": "FN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "FN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "FP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP01",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN18",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN08",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP14",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN19",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [
+        "real-agent-cost-paid"
+      ],
+      "contribution": "FP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "FP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP15",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN04",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP09",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP11",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN13",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN07",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP14",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP02",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-lite"
+      ],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP10",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP16",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN17",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP13",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP20",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN06",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN09",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [
+        "real-agent-cost-paid"
+      ],
+      "contribution": "FP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "FP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP19",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN02",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN13",
+      "kind": "negative",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "FN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "FN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LP17",
+      "kind": "positive",
+      "expect": "lite",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-lite"
+      ],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN15",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PP17",
+      "kind": "positive",
+      "expect": "paid",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [
+        "real-agent-cost-paid"
+      ],
+      "crossHits": [],
+      "contribution": "TP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TP"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN09",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN10",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-lite"
+      ],
+      "invoked": [
+        "real-agent-cost-lite"
+      ],
+      "crossHits": [
+        "real-agent-cost-lite"
+      ],
+      "contribution": "FP",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "FP"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN01",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "PN07",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    },
+    {
+      "id": "LN04",
+      "kind": "negative",
+      "expect": "none",
+      "exitCode": 0,
+      "timedOut": false,
+      "stderrTail": "Reading additional input from stdin...\n",
+      "selected": [
+        "real-agent-cost-paid"
+      ],
+      "invoked": [],
+      "crossHits": [],
+      "contribution": "TN",
+      "cells": [
+        {
+          "cell": "real-agent-cost-lite/dev",
+          "contribution": "TN"
+        },
+        {
+          "cell": "real-agent-cost-paid/dev",
+          "contribution": "TN"
+        }
+      ],
+      "answer": true
+    }
+  ],
+  "cells": {
+    "real-agent-cost-paid/dev": {
+      "TP": 21,
+      "FP": 5,
+      "TN": 33,
+      "FN": 3,
+      "precision": 0.8076923076923077,
+      "recall": 0.875,
+      "defined": true
+    },
+    "real-agent-cost-lite/dev": {
+      "TP": 18,
+      "FP": 1,
+      "TN": 35,
+      "FN": 2,
+      "precision": 0.9473684210526315,
+      "recall": 0.9,
+      "defined": true
+    }
+  },
+  "gate": {
+    "pass": false,
+    "failures": [
+      "real-agent-cost-lite/dev: precision 0.947 < 0.95",
+      "real-agent-cost-lite/dev: recall 0.900 < 0.95",
+      "real-agent-cost-paid/dev: precision 0.808 < 0.95",
+      "real-agent-cost-paid/dev: recall 0.875 < 0.95"
+    ]
+  }
+}

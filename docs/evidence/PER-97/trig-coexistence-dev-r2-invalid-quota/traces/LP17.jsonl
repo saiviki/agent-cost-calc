@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a264a3-c08e-7fc2-960c-3281a8bf4022"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll use the real-agent-cost-lite skill to check what the session log can establish about its cost."}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"The cost is **unknown**. Without usage records, `session.jsonl` can’t establish what you owe. Missing usage does not establish a $0 charge. Check your provider’s billing records for the actual charge."}}
+{"type":"turn.completed","usage":{"input_tokens":57004,"cached_input_tokens":44672,"cache_write_input_tokens":0,"output_tokens":217,"reasoning_output_tokens":0}}

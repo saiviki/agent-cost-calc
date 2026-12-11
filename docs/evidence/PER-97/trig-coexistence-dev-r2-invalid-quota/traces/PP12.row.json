@@ -1,0 +1,19 @@
+{
+  "id": "PP12",
+  "kind": "positive",
+  "expect": "paid",
+  "exitCode": 0,
+  "timedOut": false,
+  "stderrTail": "Reading additional input from stdin...\n",
+  "selected": [],
+  "invoked": [],
+  "crossHits": [],
+  "contribution": "FN",
+  "cells": [
+    {
+      "cell": "real-agent-cost-paid/dev",
+      "contribution": "FN"
+    }
+  ],
+  "answer": true
+}

@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"01a264a4-7961-7ea2-bd42-a88efa320aef"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I’ll scan the project for session logs and check which usage records can be priced."}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"The workspace sandbox failed to start because its configured temporary directory is missing. I couldn’t scan the project or calculate a total. If you upload the session logs here, I can total their recorded usage and estimate the cost."}}
+{"type":"turn.completed","usage":{"input_tokens":56845,"cached_input_tokens":46208,"cache_write_input_tokens":0,"output_tokens":195,"reasoning_output_tokens":0}}

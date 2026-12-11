@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a26492-df29-7870-a961-d74475d3041f"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"I can’t determine the exact per-token price for `internal-experimental-9` from its name or token counts alone. I don’t see a file attached. If you share the relevant billing fields or rate card, I can check the exact rates for input, cached input, and output tokens."}}
+{"type":"turn.completed","usage":{"input_tokens":18575,"cached_input_tokens":13696,"cache_write_input_tokens":0,"output_tokens":110,"reasoning_output_tokens":44}}
