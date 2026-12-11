@@ -1,0 +1,10 @@
+
+ RUN  v3.2.6 /home/trustybuddy/work/worktrees/bet-e-e2
+
+ ✓ scripts/__tests__/release-zips.test.ts (3 tests) 451ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  09:40:05
+   Duration  962ms (transform 45ms, setup 0ms, collect 42ms, tests 451ms, environment 0ms, prepare 74ms)
+

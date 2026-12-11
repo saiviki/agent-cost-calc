@@ -182,3 +182,38 @@ hand-declared table; its output is frozen at `expected/e2-expected.json`
 (frozen 2026-12-10, sha256 c74f9587d64632bd532da421dbd51f4e8812ed6ed4988a9da990d7e83b694652)
 before any Paid-pack production code is written.
 
+
+## Release packet (E2)
+
+`node scripts/build-release-zips.mjs --out <dir>` builds the two public ZIPs
+from `skill/lite` and `skill/paid` with a generated `manifest.json` (sha256
+per file, ZIP-root-relative paths) and a `SHA256SUMS` over the ZIPs. Builds
+are byte-deterministic: mtimes are pinned to the bundled snapshot's
+`fetchedAt` (SOURCE_DATE_EPOCH override honored) and Info-ZIP honors it, so
+two runs are bit-identical. Nothing in the checkout is modified; staging
+happens in a temp dir.
+
+The Paid ZIP carries the pack dir plus a sibling `lite/` engine tree — paid
+scripts import `../../lite/scripts/*` exactly as in the checkout, so the
+engine ships unmodified. Layout, install/uninstall, and hash verification are
+documented in `docs/release/README.md`.
+
+Two release-gate harnesses (both offline, synthetic inputs only):
+
+- `python3 eval/install_check_release.py` — builds the ZIPs into a temp dir,
+  extracts them outside the checkout, installs into sandbox
+  `~/.claude/skills` and `~/.codex/skills` homes, runs the installed CLIs
+  with `HOME` pointed at the sandbox, proves the sibling-engine requirement
+  is load-bearing (paid without `lite/` fails with ERR_MODULE_NOT_FOUND),
+  then uninstalls and verifies nothing remains (second uninstall is a no-op).
+- `python3 eval/offline_guard_release.py` — extracts the ZIPs outside the
+  checkout and runs both entry CLIs plus `compare_invoice` inside
+  `bwrap --unshare-net` (zero network capability) over F01/F11; the negative
+  control (connect to models.dev inside the same guard) must be blocked and
+  observed (exit 3, OSError). The control lives in this eval, never in the
+  customer ZIPs.
+
+Evidence: `docs/evidence/PER-97/red-release-zips.out`,
+`green-release-zips.out`, `green-vitest-full2.out` (96/96), `tsc2.out`,
+`acceptance-e2-2.out`, `install-check-release.out`,
+`offline-guard-release.out`.
