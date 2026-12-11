@@ -217,3 +217,35 @@ Evidence: `docs/evidence/PER-97/red-release-zips.out`,
 `green-release-zips.out`, `green-vitest-full2.out` (96/96), `tsc2.out`,
 `acceptance-e2-2.out`, `install-check-release.out`,
 `offline-guard-release.out`.
+
+## Trigger evaluation (gate item 2, development split)
+
+`eval/prompts/dev_trigger_prompts.json` holds the DEVELOPMENT trigger sets:
+20 should-trigger + 20 negative per skill (LP/LN for Lite scope, PP/PN for
+Paid scope), grounded in fixtures F01–F14. The sealed held-out 20+20 sets are
+Reviewer-owned and are not in this repository.
+
+`eval/trigger_score.mjs` scores one Codex `--json` event stream per prompt:
+SELECTED = the model read a pack's SKILL.md; INVOKED = it ran an entry script
+(price_session.mjs / cost_range.mjs / compare_invoice.mjs). A positive prompt
+passes only on observed invocation of the expected skill (selection alone is
+a miss); wrong-skill invocations are cross-hits; negative prompts fail on any
+invocation. `aggregate()` produces per-cell TP/FP/TN/FN + precision/recall
+(undefined cells are null and fail); `gateCheck()` requires >=0.95 on both
+metrics per required cell, never blended.
+
+`eval/trigger_runner.mjs` executes a scenario end-to-end on Codex CLI:
+
+    node eval/trigger_runner.mjs --scenario lite-standalone|paid-standalone|coexistence \
+      [--agent codex] [--seed N] [--limit N] [--out DIR]
+
+Per prompt it stages a fresh sandbox (isolated CODEX_HOME with an auth copy,
+the installed pack(s) under .codex/skills — paid with its sibling lite/
+engine twin — and only the fixture files the prompt names), runs
+`codex exec --json` in a fresh session, scores, and writes
+`results.json` + raw `traces/<id>.jsonl`. Scenario semantics: in
+lite-standalone the paid-only requests are refusals; in paid-standalone
+lite-scope prompts are Paid positives (superset); in coexistence routing is
+strict (a lite-scope prompt must not pull Paid and vice versa). Order is
+seeded (default 20261211) and recorded. Claude Code cells are a separate
+adapter, pending the runner's re-auth.
